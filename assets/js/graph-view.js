@@ -166,13 +166,14 @@ export function renderGraph() {
     const parts = [e ? plural(e, 'entry', 'entries') : '', p ? plural(p, 'person', 'people') : ''].filter(Boolean);
     return parts.length ? `\n${parts.join(' and ')} unconnected (outer ring)` : '';
   };
+  // The number of entries is left out: the results header already shows it.
   const hint = state.gmode === 'topics'
-    ? `${plural(meta.entries, 'entry', 'entries')} · ${plural(meta.topics, 'shared topic', 'shared topics')}${withPeople ? ` · ${plural(meta.people, 'person', 'people')}` : ''}${ring(meta.isolated, meta.isoPeople)}`
+    ? `${plural(meta.topics, 'shared topic', 'shared topics')}${withPeople ? ` · ${plural(meta.people, 'person', 'people')}` : ''}${ring(meta.isolated, meta.isoPeople)}`
     : state.gmode === 'people'
       ? meta.min > 1
-        ? `${plural(meta.people, 'person on 2+ entries', 'people on 2+ entries')} · ${plural(meta.entries, 'entry', 'entries')}${meta.hidden ? ` · ${meta.hidden.toLocaleString()} hidden` : ''}`
-        : `${plural(meta.people, 'person', 'people')} · ${plural(meta.entries, 'entry', 'entries')}${ring(meta.isolated, meta.isoPeople)}`
-      : `${plural(meta.faculties, 'faculty', 'faculties')} · ${plural(meta.depts, 'department', 'departments')} · ${plural(meta.entries, 'entry', 'entries')}`;
+        ? `${plural(meta.people, 'person on 2+ entries', 'people on 2+ entries')}${meta.hidden ? ` · ${plural(meta.hidden, 'entry', 'entries')} hidden` : ''}`
+        : `${plural(meta.people, 'person', 'people')}${ring(meta.isolated, meta.isoPeople)}`
+      : `${plural(meta.faculties, 'faculty', 'faculties')} · ${plural(meta.depts, 'department', 'departments')}`;
   // The counts stay on one line where they fit; the outer-ring note gets its own line (white-space: pre-line).
   $('#graphHint').textContent = hint;
   // The other graphs' layouts are small; have them ready for a switch.

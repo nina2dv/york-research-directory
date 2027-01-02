@@ -73,7 +73,7 @@ function renderAbout() {
     </div>
     <div>
       <h3>Taking students</h3>
-      <p>Shown only when a lab or professor says so on their own page or York profile, with the date it was checked. A lab with no statement of its own uses its lead’s. No badge means we don’t know, not that they aren’t taking anyone. It comes off after a year without a recheck.</p>
+      <p>Shown only when a lab or professor says so on their own page or York profile, with the date it was checked. A lab with no statement of its own uses its lead’s. No badge means we don’t know, not that they aren’t taking anyone.</p>
     </div>
     <div>
       <h3>Verification status</h3>
