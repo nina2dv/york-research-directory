@@ -23,7 +23,6 @@ body.graph-expanded { overflow: hidden; }
 }
 /* Touch screens: a short how-to instead of the stats line, and bigger targets. */
 @media (pointer: coarse) {
-  .g-hint { display: none; }
   .g-touch-hint { display: block; }
   .g-legend button, .g-legend .lg-item { height: 34px; }
 }
@@ -80,9 +79,12 @@ body.graph-expanded { overflow: hidden; }
 .g-legend .lg-topic { width: 9px; height: 9px; border-radius: 50%; background: var(--surface); border: 2px solid var(--text-2); }
 .g-legend .lg-person { width: 9px; height: 9px; border-radius: 3px; background: var(--surface); border: 2px solid var(--text-2); }
 .g-hint {
-  font-size: 12.5px; line-height: 1.5; color: var(--text-3); text-align: right; max-width: 300px; white-space: pre-line;
+  display: grid; grid-template-columns: auto 1fr; column-gap: 6px; flex: none;
+  margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--text-3); white-space: nowrap;
   padding: 6px 10px; background: color-mix(in srgb, var(--surface) 85%, transparent); border-radius: var(--radius-sm);
 }
+.g-hint .n { text-align: right; font-weight: 500; color: var(--text-2); }
+.g-hint .g-hint-h { grid-column: 1 / -1; margin-top: 6px; }
 .g-tip {
   position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; max-width: 300px;
   padding: 10px 12px; border-radius: var(--radius); background: var(--ink); color: #f3f3f4;
@@ -119,4 +121,4 @@ body.graph-expanded { overflow: hidden; }
   .g-touch-hint { max-width: 60%; }
 }
 
-@media (pointer: coarse) { .g-modes button { height: 38px; } .g-toggle { height: 40px; } .g-tools .icon-btn { width: 44px; height: 44px; } }
+@media (pointer: coarse) { .g-hint { display: none; } .g-modes button { height: 38px; } .g-toggle { height: 40px; } .g-tools .icon-btn { width: 44px; height: 44px; } }

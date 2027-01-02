@@ -1,6 +1,6 @@
 /* York Research Directory — the Graph view: loads d3 and graph.js on first use, renders the graph and wires its controls. */
 
-import { $, $$, esc, loadScript, plural, whenIdle } from './util.js';
+import { $, $$, esc, loadScript, whenIdle } from './util.js';
 import { detailLoaded, entriesOf, ITEMS, loadDetail, PEOPLE } from './data.js';
 import { facHex, facShort, facVar, readFacColors } from './labels.js';
 import { facetOrder, results, state } from './state.js';
@@ -161,21 +161,20 @@ export function renderGraph() {
   }).join('') + (state.gmode === 'topics' ? '<span class="lg-item"><span class="lg-topic"></span>Topic</span>'
     : '') + (state.gmode === 'people' || withPeople ? '<span class="lg-item"><span class="lg-person"></span>Person</span>' : '');
 
-  // Entries and people with nothing to connect to sit in the outer ring.
-  const ring = (e, p) => {
-    const parts = [e ? plural(e, 'entry', 'entries') : '', p ? plural(p, 'person', 'people') : ''].filter(Boolean);
-    return parts.length ? `\n${parts.join(' and ')} unconnected (outer ring)` : '';
-  };
-  // The number of entries is left out: the results header already shows it.
-  const hint = state.gmode === 'topics'
-    ? `${plural(meta.topics, 'shared topic', 'shared topics')}${withPeople ? ` · ${plural(meta.people, 'person', 'people')}` : ''}${ring(meta.isolated, meta.isoPeople)}`
+  // One row per count, numbers lined up. The number of entries is left out: the results header already shows it.
+  const row = (n, one, many) => `<span class="n">${n.toLocaleString()}</span> <span>${n === 1 ? one : many}</span>`;
+  const people = () => row(meta.people, 'person', 'people');
+  const rows = state.gmode === 'topics'
+    ? [row(meta.topics, 'shared topic', 'shared topics'), withPeople && people()]
     : state.gmode === 'people'
       ? meta.min > 1
-        ? `${plural(meta.people, 'person on 2+ entries', 'people on 2+ entries')}${meta.hidden ? ` · ${plural(meta.hidden, 'entry', 'entries')} hidden` : ''}`
-        : `${plural(meta.people, 'person', 'people')}${ring(meta.isolated, meta.isoPeople)}`
-      : `${plural(meta.faculties, 'faculty', 'faculties')} · ${plural(meta.depts, 'department', 'departments')}`;
-  // The counts stay on one line where they fit; the outer-ring note gets its own line (white-space: pre-line).
-  $('#graphHint').textContent = hint;
+        ? [row(meta.people, 'person on 2+ entries', 'people on 2+ entries'), meta.hidden && row(meta.hidden, 'entry hidden', 'entries hidden')]
+        : [people()]
+      : [row(meta.faculties, 'faculty', 'faculties'), row(meta.depts, 'department', 'departments')];
+  // Entries and people with nothing to connect to sit in the outer ring.
+  const ring = [meta.isolated && row(meta.isolated, 'entry', 'entries'), meta.isoPeople && row(meta.isoPeople, 'person', 'people')].filter(Boolean);
+  if (ring.length) rows.push('<span class="g-hint-h">Unconnected (outer ring)</span>', ...ring);
+  $('#graphHint').innerHTML = rows.filter(Boolean).join(' ');
   // The other graphs' layouts are small; have them ready for a switch.
   whenIdle(() => Object.keys(LAYOUT_SRC).forEach(loadLayout));
 }
