@@ -1,0 +1,122 @@
+/* Graph view: the canvas, its floating controls, legend and tooltip. The drawing itself is graph.js. */
+
+.graph {
+  position: relative; margin-top: 14px; height: max(560px, calc(100vh - var(--header-h) - 120px));
+  /* Never taller than the visible screen under the header and toolbar (phones in landscape are ~400px tall). */
+  height: max(min(560px, calc(100svh - var(--header-h) - 64px)), calc(100svh - var(--header-h) - 120px));
+  border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden;
+  background: var(--surface);
+}
+.graph:fullscreen { border-radius: 0; height: 100vh; }
+/* Where the browser has no element full screen (iPhone), the button expands the graph over the page.
+   Above the header, below the entry panel, so entries still open on top. */
+.graph.is-expanded { position: fixed; inset: 0; z-index: 55; height: 100vh; height: 100dvh; border: 0; border-radius: 0; }
+body.graph-expanded { overflow: hidden; }
+.g-bottom .g-legend-toggle, .g-touch-hint { display: none; }
+.lg-swatch {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: conic-gradient(var(--f1), var(--f2), var(--f3), var(--f4), var(--f5), var(--f6), var(--f7), var(--f1));
+}
+.g-touch-hint {
+  margin: 0; font-size: 12px; line-height: 1.4; color: var(--text-3); text-align: right; text-wrap: balance;
+  padding: 6px 10px; background: color-mix(in srgb, var(--surface) 85%, transparent); border-radius: var(--radius-sm);
+}
+/* Touch screens: a short how-to instead of the stats line, and bigger targets. */
+@media (pointer: coarse) {
+  .g-hint { display: none; }
+  .g-touch-hint { display: block; }
+  .g-legend button, .g-legend .lg-item { height: 34px; }
+}
+.g-tip.is-touch { max-width: min(300px, calc(100% - 16px)); }
+.graph-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.graph-canvas.is-pointer { cursor: pointer; }
+.graph-canvas.is-dragging { cursor: grabbing; }
+.graph-canvas:active { cursor: grabbing; }
+.g-top, .g-bottom { position: absolute; left: 14px; right: 14px; display: flex; justify-content: space-between; gap: 10px; pointer-events: none; }
+.g-top { top: 14px; align-items: flex-start; }
+.g-bottom { bottom: 14px; align-items: flex-end; }
+.g-top > *, .g-bottom > * { pointer-events: auto; }
+.g-modes {
+  position: relative; display: inline-flex; padding: 3px; gap: 2px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); box-shadow: var(--shadow);
+}
+.g-modes button {
+  display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 13px;
+  border: 0; border-radius: var(--radius-xs); background: transparent; color: var(--text-2);
+  font-size: 13px; font-weight: 500; transition: background .15s, color .15s, transform .15s;
+}
+.g-modes button svg { width: 16px; height: 16px; }
+@media (hover: hover) and (pointer: fine) { .g-modes button:hover { color: var(--text); } }
+.g-modes button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.g-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.g-toggle {
+  display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 13px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text-2);
+  font: inherit; font-size: 13px; font-weight: 500; box-shadow: var(--shadow); cursor: pointer;
+}
+.g-toggle svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.g-toggle[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .g-toggle:hover { color: var(--text); } .g-toggle[aria-pressed="true"]:hover { color: var(--bg); } }
+.g-toggle[hidden], .g-layers[hidden] { display: none; }
+.g-layers { display: flex; gap: 6px; }
+.g-toggle[aria-disabled="true"] { cursor: default; }
+.g-tools {
+  display: flex; flex-direction: column; gap: 2px; padding: 3px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow);
+}
+.g-tools .icon-btn { width: 32px; height: 32px; }
+.g-legend {
+  display: flex; flex-wrap: wrap; gap: 2px; max-width: min(560px, 70%);
+  padding: 6px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.g-legend button, .g-legend .lg-item {
+  display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px;
+  border: 0; border-radius: var(--radius-xs); background: transparent; color: var(--text-2); font-size: 12px; font-weight: 500;
+}
+.g-legend button.is-on { background: var(--surface-2); color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .g-legend button:hover { background: var(--surface-2); color: var(--text); } }
+.g-legend button.is-on { box-shadow: inset 0 0 0 1px var(--border-strong); }
+.g-legend .lg-topic { width: 9px; height: 9px; border-radius: 50%; background: var(--surface); border: 2px solid var(--text-2); }
+.g-legend .lg-person { width: 9px; height: 9px; border-radius: 3px; background: var(--surface); border: 2px solid var(--text-2); }
+.g-hint {
+  font-size: 12.5px; line-height: 1.5; color: var(--text-3); text-align: right; max-width: 300px; white-space: pre-line;
+  padding: 6px 10px; background: color-mix(in srgb, var(--surface) 85%, transparent); border-radius: var(--radius-sm);
+}
+.g-tip {
+  position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; max-width: 300px;
+  padding: 10px 12px; border-radius: var(--radius); background: var(--ink); color: #f3f3f4;
+  box-shadow: var(--shadow-lg); font-size: 13px; line-height: 1.45;
+}
+.g-tip b { display: block; font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.g-tip .k { display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 1.3; color: rgb(255 255 255 / .7); margin-bottom: 5px; }
+.g-tip .h { color: rgb(255 255 255 / .55); font-size: 12px; margin-top: 6px; }
+.g-fallback { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--text-2); background: var(--surface); }
+.g-loading { position: absolute; inset: 0; z-index: 6; display: grid; place-content: start center; padding-top: 140px; justify-items: center; gap: 12px; color: var(--text-2); background: var(--surface); }
+.g-fallback > div { display: grid; justify-items: center; gap: 16px; max-width: 42ch; }
+.g-empty {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px;
+  padding: 24px; text-align: center; color: var(--text-2); pointer-events: none;
+}
+.g-empty p { max-width: 38ch; }
+.g-empty .btn { pointer-events: auto; }
+
+@media (max-width: 640px) {
+  /* All the screen below the sticky header and toolbar. */
+  .graph { height: 72vh; height: max(420px, calc(100svh - var(--header-h) - 84px)); border-radius: var(--radius); }
+  .graph.is-expanded { height: 100vh; height: 100dvh; }
+  .g-top, .g-bottom { left: 10px; right: 10px; }
+  .g-top { top: 10px; }
+  .g-bottom { bottom: 10px; align-items: center; }
+  .g-modes button { padding: 0 10px; font-size: 12px; }
+  .g-modes button svg { display: none; }
+  .g-toggle { height: 34px; padding: 0 11px; font-size: 12.5px; }
+  .g-hint { display: none; }
+  /* The legend folds behind a button and opens above it. */
+  .g-bottom .g-legend-toggle { display: inline-flex; flex: none; }
+  .g-legend { display: none; max-width: none; }
+  .g-bottom.is-legend-open .g-legend { display: flex; position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); }
+  .g-touch-hint { max-width: 60%; }
+}
+
+@media (pointer: coarse) { .g-modes button { height: 38px; } .g-toggle { height: 40px; } .g-tools .icon-btn { width: 44px; height: 44px; } }

@@ -1,0 +1,192 @@
+/* Panels over the page: entry/person drawer, dialogs, feedback form, toast. */
+
+/* ---------- drawer ---------- */
+.drawer-scrim, .scrim {
+  position: fixed; inset: 0; z-index: 60; background: rgb(8 8 12 / .5);
+  animation: fade .2s var(--ease);
+}
+.drawer {
+  position: fixed; top: 10px; right: 10px; bottom: 10px; z-index: 70;
+  width: min(660px, calc(100vw - 20px)); display: flex; flex-direction: column;
+  background: var(--surface); box-shadow: var(--shadow-lg); border-radius: var(--radius-lg); overflow: hidden;
+  border: 1px solid var(--border);
+  animation: slide-in .32s var(--ease-drawer);
+}
+/* Leaving: quicker than arriving, and back the way it came. [hidden] is display: none, which allow-discrete
+   holds off until the fade ends; browsers without it close at once. Reopening midway reverses it. */
+.drawer { transition: opacity .18s var(--ease-out), transform .18s var(--ease-out), display .18s allow-discrete; }
+.drawer-scrim { transition: opacity .18s var(--ease-out), display .18s allow-discrete; }
+.drawer[hidden], .drawer-scrim[hidden] { opacity: 0; pointer-events: none; }
+.drawer[hidden] { transform: translateX(24px); }
+.drawer-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+.drawer-nav { display: flex; align-items: center; gap: 2px; }
+.drawer-pos { font-size: 12px; color: var(--text-3); margin-left: 6px; }
+.drawer-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 0 48px; }
+
+.d-hero {
+  position: relative; padding: 32px 36px 28px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.d-head { display: flex; flex-direction: column; gap: 14px; }
+.d-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.d-title { font-weight: 700; font-size: 27px; letter-spacing: -0.02em; line-height: 1.2; overflow-wrap: anywhere; }
+.d-title:focus { outline: none; }
+.d-meta { display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: var(--text-2); }
+.d-meta b { color: var(--text); font-weight: 600; }
+.d-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.d-content { padding: 0 36px; }
+.d-section { margin-top: 30px; }
+.d-section h3 { font-size: 15px; font-weight: 600; line-height: 1.4; margin-bottom: 8px; }
+.d-desc { font-size: 15.5px; line-height: 1.75; color: var(--text); }
+.d-statement .d-desc + .d-desc { margin-top: 10px; }
+.d-statement.is-folded { max-height: 272px; /* about 10 lines */ overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.d-unfold { margin-top: 6px; }
+.d-topics { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 16px; font-size: 14px; line-height: 1.5; }
+.d-topics .topic-link { text-align: left; }
+.d-topics.is-collapsed > .topic-extra { display: none; }
+.d-count { margin-left: 4px; font-weight: 400; color: var(--text-3); }
+.d-projects { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.d-projects li { padding: 9px 0; font-size: 14px; line-height: 1.5; color: var(--text); border-top: 1px solid var(--border); }
+.d-projects li:first-child { border-top: 0; padding-top: 0; }
+
+.d-facts { display: grid; grid-template-columns: 130px 1fr; gap: 0; margin: 0; font-size: 14px; border-top: 1px solid var(--border); }
+.d-facts dt, .d-facts dd { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.d-facts dt { color: var(--text-3); font-size: 13px; }
+.d-facts dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+.d-facts a { color: var(--text); text-underline-offset: 3px; }
+
+.d-people { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.d-people .p-who { font-size: 14.5px; line-height: 1.4; }
+.d-people .p-name { font-weight: 600; color: var(--text); background: none; border: 0; padding: 0; font: inherit; font-weight: 600; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .d-people .p-name:hover { text-decoration-color: currentColor; } }
+.d-back { align-self: flex-start; padding: 0; text-align: left; }
+.d-note { margin-top: 30px; font-size: 12.5px; }
+.d-section .d-note { margin-top: 12px; }
+.d-statement ~ .d-topics { margin-top: 12px; }
+.d-people .p-role { color: var(--text-3); }
+.d-people .p-sub { font-size: 13px; color: var(--text-2); margin-top: 1px; }
+.d-people .p-actions { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 1px; }
+.related { display: flex; flex-direction: column; margin: 0 -10px; }
+.related button {
+  display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 11px 10px; text-align: left;
+  border: 0; border-radius: var(--radius-sm); background: transparent; transition: background .15s;
+}
+.related button { position: relative; }
+.related button + button::before { content: ""; position: absolute; top: 0; left: 10px; right: 10px; height: 1px; background: var(--border); }
+@media (hover: hover) and (pointer: fine) { .related button:hover { background: var(--surface-2); } }
+/* Names wrap: there is no other way to read the rest of one here. The dot and the note line up with the first line. */
+.related .r-name { flex: 1; min-width: 0; font-size: 14px; font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
+.related .dot { margin-top: 6px; }
+.related .r-why { font-size: 12.5px; line-height: 20px; color: var(--text-3); white-space: nowrap; min-width: 0; max-width: 40%; overflow: hidden; text-overflow: ellipsis; }
+
+/* A note beside its icon. No box: the icon and its word carry the meaning. */
+.callout { display: flex; gap: 10px; font-size: 14px; line-height: 1.55; }
+.callout > svg { width: 17px; height: 17px; margin-top: 2px; stroke-width: 2; }
+.callout-warn > svg { color: var(--warn); }
+.callout-ok > svg { color: var(--ok); }
+.callout-off > svg { color: var(--text-3); }
+.callout-bad > svg { color: var(--bad); }
+.callout .open-src { display: block; font-size: 13px; color: var(--text-2); }
+.callout .open-src .link-btn { padding: 0; font-size: inherit; }
+.d-people .open-badge { margin-left: 6px; white-space: nowrap; }
+.d-people .open-date { display: none; } /* the date is in the panel's own note */
+.drawer-keys { display: inline-flex; align-items: center; gap: 3px; margin-left: 10px; font-size: 12px; color: var(--text-3); white-space: nowrap; }
+.drawer-keys .k { min-width: 20px; height: 20px; font-size: 11px; }
+.drawer-keys .k + .k { margin-left: 1px; }
+@media (hover: none), (max-width: 640px) { .drawer-keys { display: none; } }
+
+.d-loading { margin-top: 22px; font-size: 13px; color: var(--text-3); }
+.d-loading .link-btn { font-size: inherit; margin-left: 4px; }
+.lead-more { margin-left: 6px; padding: 0; font-size: 13px; }
+
+/* ---------- modal ---------- */
+.modal {
+  width: min(620px, calc(100vw - 32px)); max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px);
+  padding: 0; border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow-lg);
+  overscroll-behavior: contain;
+}
+.modal::backdrop { background: rgb(8 8 12 / .5); }
+.modal[open] { animation: pop .2s var(--ease); }
+body:has(.modal[open]) { overflow: hidden; }
+/* Sticky so the close button stays in reach while the dialog scrolls. */
+.modal-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 22px 20px 6px 26px; background: var(--surface); }
+.modal-head h2 { font-weight: 600; font-size: 22px; letter-spacing: -0.015em; }
+.modal-body { padding: 8px 26px 26px; font-size: 14px; color: var(--text-2); display: flex; flex-direction: column; gap: 16px; }
+.modal-body h3 { color: var(--text); font-size: 15px; margin-bottom: 8px; }
+#aboutBody > div { margin-top: 12px; } /* sections sit further apart than their own lines */
+.legend { display: flex; flex-direction: column; gap: 8px; }
+.legend div { display: flex; align-items: flex-start; gap: 10px; }
+.legend .status { flex-shrink: 0; }
+/* Keyboard hints mean nothing on a phone or tablet without a keyboard. */
+@media (hover: none) and (pointer: coarse) { .about-keys { display: none; } }
+.legend-k { width: 150px; flex-shrink: 0; color: var(--text); font-weight: 600; }
+@media (max-width: 640px) { .legend-k { width: auto; } }
+
+/* ---------- feedback dialog ---------- */
+.modal-body p .link-btn { padding: 0; font-size: inherit; }
+.fb-form { gap: 14px; }
+.fb-entry { display: flex; align-items: baseline; gap: 10px; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); color: var(--text); }
+.fb-k, .fb-opt { font-size: 12.5px; font-weight: 400; color: var(--text-3); }
+.fb-k { flex-shrink: 0; }
+.fb-opt { margin-left: 6px; }
+.fb-field { display: flex; flex-direction: column; gap: 6px; }
+.fb-field > label { color: var(--text); font-weight: 500; }
+.fb-field .select, .fb-field .select select { width: 100%; }
+.fb-field .select select { height: 40px; border-color: var(--border-control); border-radius: var(--radius); font-size: 14px; font-weight: 400; }
+.fb-field textarea, .fb-field input {
+  width: 100%; padding: 10px 14px; border: 1px solid var(--border-control); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); font: inherit; line-height: 1.5;
+}
+.fb-field textarea { min-height: 132px; resize: vertical; }
+.fb-field input { height: 40px; }
+.fb-field textarea::placeholder, .fb-field input::placeholder { color: var(--text-3); }
+.fb-field textarea:focus-visible, .fb-field input:focus-visible { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 25%, transparent); }
+.fb-field [aria-invalid="true"] { border-color: var(--bad); }
+.fb-field [aria-invalid="true"]:focus-visible { border-color: var(--bad); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad) 25%, transparent); }
+.fb-hint { font-size: 12.5px; color: var(--text-3); }
+.fb-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.fb-check:empty { display: none; }
+.fb-error { padding: 10px 14px; border-radius: var(--radius); background: var(--bad-soft); color: var(--text); }
+.fb-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; }
+.fb-privacy { flex: 1 1 220px; font-size: 12.5px; color: var(--text-3); }
+.fb-actions .btn { margin-left: auto; min-width: 96px; }
+.fb-done p b { color: var(--text); }
+.fb-done p:focus { outline: none; }
+.d-feedback { color: var(--text-3); }
+.d-feedback .link-btn { padding: 0; font-size: inherit; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0 16px; flex-shrink: 0; }
+.footer-links .link-btn { white-space: nowrap; padding: 10px 0; margin: -10px 0; font-size: inherit; color: var(--text-2); }
+@media (max-width: 640px) { .fb-field textarea, .fb-field input, .fb-field .select select { font-size: 16px; } }
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 90; transform: translateX(-50%);
+  padding: 10px 16px; border-radius: var(--radius-sm); background: var(--text); color: var(--bg);
+  font-size: 14px; font-weight: 500; box-shadow: var(--shadow-lg); animation: pop .2s var(--ease);
+}
+/* A fixed box at left:50% only gets half the viewport to shrink into, so short messages wrapped on
+   phones. Size to the content instead, capped at the viewport. */
+.toast { --tx: -50%; display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100vw - 32px); }
+.toast-action {
+  margin: -4px -6px -4px 0; padding: 4px 10px; border: 0; border-radius: var(--radius-xs);
+  background: color-mix(in srgb, var(--bg) 18%, transparent); color: inherit; font-weight: 600; font-size: 14px;
+}
+@media (hover: hover) and (pointer: fine) { .toast-action:hover { background: color-mix(in srgb, var(--bg) 30%, transparent); } }
+
+/* Exit fade (see fadeOut in util.js). Taps go straight through while it fades. */
+.scrim, .toast { transition: opacity .18s var(--ease-out); }
+.scrim.is-leaving, .toast.is-leaving { opacity: 0; pointer-events: none; }
+
+@media (max-width: 640px) {
+  .footer-links .link-btn { margin: 0; }
+  .drawer { top: 0; right: 0; bottom: 0; width: 100vw; border-radius: 0; border: 0; }
+  .d-hero { padding: 24px 20px 22px; }
+  .d-content { padding: 0 20px; }
+  .d-title { font-size: 23px; }
+  .d-facts { grid-template-columns: 1fr; }
+  .d-facts dt { border-bottom: 0; padding-bottom: 0; }
+  .legend div { flex-direction: column; gap: 4px; }
+}

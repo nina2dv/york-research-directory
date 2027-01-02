@@ -1,0 +1,202 @@
+/* Results: cards, list (table), people, browse tiles, empty and loading states. */
+
+/* ---------- cards view ---------- */
+/* A ruled catalogue rather than a wall of boxes: each entry hangs from a hairline, and the page's
+   columns do the rest. */
+.cards {
+  list-style: none; margin: -1px calc(var(--bleed) * -1) 0; padding: 0;
+  display: grid; gap: 0 var(--bleed); grid-template-columns: repeat(auto-fill, minmax(min(334px, 100%), 1fr));
+}
+/* Skip layout and paint for entries scrolled out of view. With hundreds loaded this cuts the cost of
+   each search or "load more" by ~3-4x; `auto` remembers each entry's real height. */
+.cards > li { position: relative; content-visibility: auto; contain-intrinsic-size: auto 236px; }
+.cards > li::before, .pr-list > li::before { content: ""; position: absolute; top: 0; left: var(--bleed); right: var(--bleed); height: 1px; background: var(--border); }
+.card {
+  position: relative; height: 100%;
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 18px var(--bleed) 24px; border-radius: var(--radius-sm); transition: background .15s;
+}
+/* Only where hover is real; on touch a tap would leave it stuck on. */
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { background: var(--surface-2); }
+  .card:hover .card-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--text-3); }
+}
+/* Inset: the <li>'s content-visibility clips paint at its edge. */
+.card:has(.card-link:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; }
+/* When faculty, type and the status badge don't fit on one line, the badge drops to its own line
+   (right-aligned) instead of the type being cut to "RES…". */
+.card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 8px; min-height: 22px; }
+.card-top .card-actions { margin-left: auto; }
+.fac-tag { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 500; line-height: 1.4; color: var(--text-2); min-width: 0; }
+.fac-tag span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fac-tag > .dot + span, .fac-tag .sep { flex-shrink: 0; } /* if space runs out, shorten the type, not the faculty */
+.fac-tag .sep { color: var(--text-3); }
+.fac-tag .fac-more { flex-shrink: 0; margin-left: -3px; color: var(--text-3); }
+/* Up to four lines on a card; the detail panel shows the full name. */
+.card-title { font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.card-link { text-decoration: none; outline: none; }
+.card-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
+.card-meta { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--text-2); }
+.card-meta span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-meta .m-lead { color: var(--text); font-weight: 500; }
+.card-desc { font-size: 14px; color: var(--text-2); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+/* One line of plain text; the panel lists every topic as a button. Inline, not flex: in a flex box each
+   <mark> becomes its own item and the spaces between highlighted words collapse. */
+.card-tags { font-size: 13px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tag + .tag::before { content: "·"; margin: 0 6px; }
+.t-verif .status-icon { width: auto; height: auto; background: transparent; }
+/* Above the card's link overlay, so its tooltip shows. */
+.card-actions .status, .card-actions .t-verif { position: relative; z-index: 2; cursor: pointer; }
+.card-actions .t-verif { gap: 2px; margin-right: 4px; font-size: 12.5px; color: var(--text-3); }
+.card-actions { display: inline-flex; align-items: center; gap: 2px; margin-right: -8px; }
+
+/* ---------- list view (table) ---------- */
+.table-wrap { margin: 0 calc(var(--bleed) * -1); }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; table-layout: fixed; }
+.table thead th {
+  position: sticky; top: calc(var(--header-h) + var(--toolbar-h)); z-index: 3; /* over the save buttons */
+  background: var(--bg);
+  text-align: left; font-size: 12.5px; font-weight: 600; line-height: 1.2; color: var(--text-2);
+  padding: 0;
+}
+.table thead th::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--border); }
+.table thead th:first-child::after { left: var(--bleed); }
+.table thead th:last-child::after { right: var(--bleed); }
+.table thead th > button, .table thead th > span {
+  display: flex; align-items: center; gap: 6px; width: 100%; padding: 14px var(--bleed);
+  background: none; border: 0; font: inherit; color: inherit; text-align: left;
+}
+@media (hover: hover) and (pointer: fine) { .table thead th > button:hover { color: var(--text); } }
+.table thead th[aria-sort] > button { color: var(--text); }
+.sort-ind { width: 8px; height: 8px; opacity: 0; }
+th[aria-sort] .sort-ind { opacity: 1; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translateY(-2px); }
+th[aria-sort="descending"] .sort-ind { transform: rotate(-135deg) translateY(-2px); }
+.col-name { width: 34%; } .col-lead { width: 17%; } .col-type { width: 104px; }
+/* Fixed width: the icon, the word and the save button must fit side by side. Faculty takes what's left. */
+.col-status { width: 132px; }
+@media (max-width: 1200px) and (min-width: 641px) {
+  /* Beside the filters sidebar the table is too narrow for five columns; the lead is in the entry panel. */
+  .col-lead, .table td:nth-child(2) { display: none; }
+  .col-name { width: 40%; }
+}
+/* The rule is drawn as a background so it stops at the text column while the hover tint runs past it. */
+.table tbody tr { background: linear-gradient(var(--border), var(--border)) center bottom / calc(100% - 2 * var(--bleed)) 1px no-repeat; cursor: pointer; transition: background-color .12s; }
+.table tbody tr:last-child { background-image: none; }
+@media (hover: hover) and (pointer: fine) { .table tbody tr:hover { background-color: var(--surface-2); } }
+.table td { padding: 13px var(--bleed); vertical-align: top; color: var(--text-2); overflow: hidden; }
+.t-name { display: flex; align-items: flex-start; gap: 10px; }
+.t-name .dot { margin-top: 7px; }
+.t-name a { color: var(--text); font-weight: 600; text-decoration: none; line-height: 1.4; }
+@media (hover: hover) and (pointer: fine) { .t-name a:hover { text-decoration: underline; text-underline-offset: 3px; } }
+.t-sub { display: block; font-size: 12.5px; color: var(--text-3); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t-clip { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.t-type { font-size: 13px; line-height: 1.4; color: var(--text-2); }
+
+.t-name .open-badge { display: block; margin-top: 3px; }
+.t-status { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.t-status .save-btn { margin: -4px -8px -4px 0; }
+.t-verif { display: inline-flex; align-items: center; gap: 4px; min-width: 0; overflow: hidden; font-size: 13px; line-height: 1.3; color: var(--text-2); }
+.t-verif .status-icon { flex-shrink: 0; width: 18px; }
+.legend-note { margin-top: 8px; font-size: 13px; color: var(--text-3); }
+
+/* ---------- people matching a search ---------- */
+.people-results { margin: 24px 0 0; }
+.pr-entries { margin: 26px 0 12px; font-size: 16px; font-weight: 600; }
+.pr-skel { min-height: 112px; }
+.pr-list:has(.pr-skel) { margin-bottom: 65px; } /* the "Show more" line */
+.pr-skel::after { content: ""; position: absolute; left: var(--bleed); right: 40%; top: 17px; height: 11px; border-radius: var(--radius-xs); background: var(--surface-2); box-shadow: 0 25px 0 0 var(--surface-2); }
+.pr-head h3 { font-size: 16px; font-weight: 600; }
+.pr-head p { margin: 3px 0 12px; font-size: 13px; color: var(--text-3); }
+.pr-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--bleed); margin: 0 calc(var(--bleed) * -1); }
+.pr-list > li { position: relative; }
+.pr-list button {
+  display: flex; flex-direction: column; gap: 3px; width: 100%; height: 100%; padding: 12px var(--bleed) 14px; text-align: left;
+  border: 0; border-radius: var(--radius-sm); background: none; color: var(--text); font: inherit; cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) { .pr-list button:hover { background: var(--surface-2); } }
+.pr-name { display: flex; align-items: center; gap: 7px; font-weight: 600; font-size: 14px; }
+.pr-name .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c); flex: none; }
+.pr-sub { font-size: 12.5px; color: var(--text-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pr-why { font-size: 12.5px; color: var(--text-3); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pr-more { margin-top: 10px; }
+
+/* ---------- browse by faculty (narrow screens) ---------- */
+.browse { margin: 20px 0 28px; }
+.browse-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.browse-head h3 { font-weight: 600; font-size: 18px; letter-spacing: -0.015em; }
+.browse-head p { font-size: 13.5px; color: var(--text-3); }
+.browse-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.tile {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+  padding: 14px 16px; text-align: left;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+  transition: border-color .2s;
+}
+@media (hover: hover) and (pointer: fine) { .tile:hover { border-color: var(--border-strong); } }
+.tile-top { display: flex; align-items: flex-start; gap: 9px; }
+.tile-top .dot { margin-top: 6px; }
+.tile-count { font-size: 14.5px; line-height: 1.35; color: var(--text-3); }
+.tile-name { flex: 1; font-size: 14.5px; font-weight: 600; line-height: 1.35; color: var(--text); }
+.tile-meta { font-size: 12.5px; color: var(--text-3); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding-left: 17px; }
+/* Tablets: a ruled index like the entries below it. Phones: boxes in a sideways row, so it stays short. */
+@media (min-width: 641px) {
+  .browse-grid { gap: 0 24px; }
+  .tile { padding: 12px 0 14px; border-width: 1px 0 0; border-radius: 0; }
+  .tile-meta { -webkit-line-clamp: 1; }
+}
+/* On wide screens the sidebar already lists every faculty with its count; the tiles repeated it. */
+@media (min-width: 961px) { .browse { display: none; } }
+
+/* ---------- empty, load more, loading ---------- */
+.load-more { display: flex; justify-content: center; padding-top: 28px; }
+.empty { padding: 32px 0 72px; color: var(--text-2); }
+.empty h3 { margin: 0 0 6px; font-size: 20px; color: var(--text); font-weight: 600; }
+.empty p { max-width: 60ch; }
+.empty h3 { overflow-wrap: anywhere; }
+.empty-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.empty-suggest { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 18px; font-size: 14px; }
+.empty-missing { margin-top: 24px; font-size: 14px; }
+.empty-missing .link-btn { padding: 0; font-size: inherit; }
+.empty-try { color: var(--text-3); }
+.noscript-note { padding: 32px 20px; text-align: center; color: var(--text-2); }
+
+/* First-load placeholders: same size as the content they stand in for, so nothing jumps when
+   the data arrives (on a slow connection that can take several seconds). */
+.card-skel { min-height: 236px; }
+.card-skel::after { content: ""; position: absolute; left: var(--bleed); right: 40%; top: 24px; height: 12px; border-radius: var(--radius-xs); background: var(--surface-2); box-shadow: 0 34px 0 0 var(--surface-2), 0 64px 0 0 var(--surface-2); }
+.results-loading { font-size: 14px; color: var(--text-3); }
+/* index.html comes with the first entries and filters of the plain page. They're hidden, and the placeholders
+   shown, while a link to something else loads (html.deep); without JavaScript the <noscript> note replaces both. */
+html:not(.deep) .card-skel, html:not(.deep) .results-loading { display: none; }
+.deep .cards > :not(.card-skel), .deep .first-screen, .deep .browse,
+html:not(.js) .cards, html:not(.js) .browse { display: none; }
+/* The same height as the people placeholder in results.js, which takes over once the scripts run. */
+.deep.deep-people .cards { margin-top: 286px; }
+@media (max-width: 640px) { .pr-skel { min-height: 98px; } .deep.deep-people .cards { margin-top: 470px; } }
+.deep .facet-options, html:not(.js) .facet-options { visibility: hidden; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 640px) {
+  .cards, .pr-list { grid-template-columns: minmax(0, 1fr); }
+  /* table collapses to stacked rows */
+  .table thead { display: none; }
+  .table, .table tbody, .table tr, .table td { display: block; width: auto; } /* 100% plus the indents below was wider than the screen */
+  .table tr { padding: 14px var(--bleed); }
+  /* Lead stays visible on phones: searching by person is a main use. */
+  .table td:nth-child(2) { display: block; margin: 4px 0 0 18px; font-size: 13px; color: var(--text-2); }
+  .table td.t-empty { display: none; }
+  .table td { padding: 0; }
+  .table td:nth-child(3) { margin: 4px 0 0 18px; font-size: 13px; }
+  .table td:nth-child(4), .table td:nth-child(5) { display: inline-block; width: auto; margin: 6px 10px 0 18px; }
+  .table td:nth-child(5) { margin-left: 0; }
+  .table td:nth-child(4), .table td:nth-child(5) { vertical-align: middle; }
+  .table tr { position: relative; }
+  .t-name { padding-right: 34px; }
+  .t-status .save-btn { position: absolute; top: 8px; right: 8px; margin: 0; }
+  /* scroll-padding: tiles snap to the page gutter, not the screen edge. 4px top/bottom keeps the focus ring inside the scroller. */
+  .browse-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; gap: 10px; margin: -2px -16px 0; padding: 4px 16px 8px; scrollbar-width: none; }
+  .browse-grid::-webkit-scrollbar { display: none; }
+  .browse-head p { display: none; } /* the tiles say it */
+  .tile { flex: 0 0 74%; scroll-snap-align: start; }
+}

@@ -1,0 +1,35 @@
+/* =========================================================
+   Print: results (or a saved / shared shortlist) print as a clean list; with an entry open,
+   only that entry prints. Always light, whatever the screen theme.
+   ========================================================= */
+@media print {
+  :root, :root[data-theme="dark"] {
+    --bg: #fff !important; --surface: #fff !important; --surface-2: #f2f2f2 !important; --surface-3: #eaeaea !important;
+    --border: #d6d6d6 !important; --border-strong: #bdbdbd !important;
+    --text: #111 !important; --text-2: #333 !important; --text-3: #555 !important;
+    --ok: #137a3a !important; --ok-soft: #e7f5ec !important; --warn: #9a6200 !important; --warn-soft: #fbf3df !important;
+    --bad: #b42323 !important; --bad-soft: #fcebeb !important;
+    color-scheme: light;
+  }
+  @page { margin: 14mm; }
+  body { background: #fff; }
+  .site-header, .skip-link, .hero, .filters, .filters-open, .toolbar-right, .browse, #activeFilters .link-btn,
+  .load-more, .to-top, .toast, .scrim, .drawer-scrim, .save-btn, .pill-remove svg, .g-tools, .g-modes, .site-footer { display: none !important; }
+  .layout { display: block; padding: 0; }
+  .toolbar { position: static; padding: 0; margin: 0 0 10px; background: none; }
+  .pill-remove { border: 0; padding: 0; height: auto; }
+  .cards { display: block; }
+  .cards > li { content-visibility: visible; margin-bottom: 10px; break-inside: avoid; }
+  .card { box-shadow: none; padding: 12px 14px; }
+  .card-title { -webkit-line-clamp: unset; display: block; }
+  .table-wrap { overflow: visible; border: 0; }
+  .table tr { break-inside: avoid; }
+  /* An open entry prints on its own. */
+  body:has(.drawer:not([hidden])) > :not(.drawer) { display: none !important; }
+  .drawer { position: static; inset: auto; width: auto; box-shadow: none; border: 0; border-radius: 0; animation: none; display: block; }
+  .drawer-bar, .d-actions, .drawer-keys, [data-more-topics], .d-feedback { display: none !important; }
+  .d-topics.is-collapsed > .topic-extra { display: inline; } /* paper can't click "Show all" */
+  .drawer-body { overflow: visible; padding: 0; }
+  .d-facts a::after { content: " (" attr(href) ")"; font-size: 11px; color: var(--text-3); word-break: break-all; }
+  a { color: inherit; }
+}

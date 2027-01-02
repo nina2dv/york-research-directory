@@ -1,0 +1,228 @@
+/* Page frame: header, hero, two-column layout, results toolbar, footer, back to top. */
+
+/* ---------- header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+.header-inner { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+.brand-mark { width: 10px; height: 10px; border-radius: 50%; background: var(--brand); flex-shrink: 0; }
+.brand-title { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-tag { flex-shrink: 0; font-size: 12px; font-weight: 500; line-height: 1; color: var(--text-2); border: 1px solid var(--border); border-radius: var(--radius-xs); padding: 3px 7px; }
+.header-nav { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.site-header .icon-btn, .site-header .nav-link { color: var(--text-2); }
+@media (hover: hover) and (pointer: fine) { .site-header .icon-btn:hover, .site-header .nav-link:hover { background: var(--surface-2); color: var(--text); } }
+.nav-link { padding: 7px 12px; border-radius: var(--radius-sm); text-decoration: none; font-size: 14px; font-weight: 500; transition: background .15s, color .15s, transform .15s; }
+button.nav-link { background: transparent; border: 0; }
+
+/* Both icons share one grid cell and cross-fade, so the swap reads as a change, not a blink. */
+#themeToggle svg { grid-area: 1 / 1; transition: opacity .3s cubic-bezier(.2, 0, 0, 1), scale .3s cubic-bezier(.2, 0, 0, 1), filter .3s cubic-bezier(.2, 0, 0, 1); }
+#themeToggle .i-moon,
+:root[data-theme="dark"] #themeToggle .i-sun { opacity: 0; scale: .25; filter: blur(4px); }
+:root[data-theme="dark"] #themeToggle .i-moon { opacity: 1; scale: 1; filter: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #themeToggle .i-sun { opacity: 0; scale: .25; filter: blur(4px); }
+  :root:not([data-theme="light"]) #themeToggle .i-moon { opacity: 1; scale: 1; filter: none; }
+}
+
+/* ---------- hero ---------- */
+/* The hero uses the page's own two columns, so the search box lines up with the results it searches. */
+.hero { position: relative; padding: 44px 0 8px; }
+.hero:has(.suggest:not([hidden])) { z-index: 35; }
+.hero-inner { position: relative; display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); column-gap: 36px; }
+.hero-inner > * { grid-column: 2; }
+.hero-title {
+  grid-column: 1; grid-row: 1 / span 3; margin: -6px 0 0; /* cap height level with the first line beside it */
+  font-size: 46px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.04;
+}
+.hero-lead { color: var(--text-2); font-size: 16px; line-height: 1.6; }
+
+/* ---------- layout ---------- */
+.layout {
+  display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  gap: 36px; padding-top: 32px; padding-bottom: 48px; align-items: start;
+}
+
+/* ---------- toolbar ---------- */
+.results:focus { outline: none; }
+.toolbar {
+  position: sticky; top: var(--header-h); z-index: 30;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: var(--toolbar-h); padding: 10px 0;
+  /* Solid, not frosted: a backdrop blur also samples content just above its edge, which smeared the
+     graph controls scrolling under the header into a grey blob. Solid is also cheaper to scroll. */
+  background: var(--bg); border-bottom: 1px solid var(--border-strong);
+  /* Covers what hangs outside the text column (hover tints, the phone's faculty row) as it scrolls under. */
+  box-shadow: 16px 0 var(--bg), -16px 0 var(--bg);
+}
+.toolbar-nav { display: contents; }
+.toolbar-left, .toolbar-right { display: flex; align-items: center; gap: 10px; min-height: 38px; }
+.results-count { font-size: 14px; font-weight: 500; color: var(--text-2); }
+.results-count strong { color: var(--text); font-weight: 600; }
+.filters-open { display: none; }
+.badge-count {
+  min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
+  background: var(--brand-solid); color: #fff; font-size: 11px; font-weight: 600; display: inline-grid; place-items: center;
+ 
+}
+
+/* View tabs: the current one is underlined on the toolbar's own rule. */
+.views { display: inline-flex; align-self: stretch; gap: 20px; margin: 0 0 -11px 8px; }
+.views button {
+  position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 1px 10px;
+  border: 0; background: none; color: var(--text-2); font-size: 14px; font-weight: 500; transition: color .15s;
+}
+.views button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: transparent; }
+.views button svg { width: 16px; height: 16px; }
+@media (hover: hover) and (pointer: fine) { .views button:hover { color: var(--text); } .views button:hover::after { background: var(--border-strong); } }
+.views button[aria-pressed="true"] { color: var(--text); font-weight: 600; }
+.views button[aria-pressed="true"]::after { background: var(--brand); }
+
+.sort-label { align-self: center; margin-right: -8px; font-size: 13.5px; color: var(--text-3); }
+.toolbar .select select { border-color: transparent; background-color: transparent; padding-left: 10px; }
+@media (hover: hover) and (pointer: fine) { .toolbar .select select:hover { background-color: var(--surface-2); } }
+
+.active-filters {
+  display: flex; flex: 1; min-width: 0; align-items: center; gap: 6px; margin: 0;
+  overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.active-filters::-webkit-scrollbar { display: none; }
+.active-filters.fade-end { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+.active-filters.fade-start { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); }
+.active-filters.fade-start.fade-end { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
+.active-filters > * { flex-shrink: 0; }
+.pill-remove {
+  display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 7px 0 12px; max-width: 100%; min-width: 0;
+  border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface);
+  font-size: 13px; color: var(--text); transition: border-color .15s, transform .15s;
+}
+.pill-remove .k { color: var(--text-3); flex-shrink: 0; }
+.pill-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pill-remove svg { flex-shrink: 0; }
+.pill-remove svg { width: 14px; height: 14px; color: var(--text-3); }
+@media (hover: hover) and (pointer: fine) { .pill-remove:hover { border-color: var(--text-3); } }
+@media (hover: hover) and (pointer: fine) { .pill-remove:hover svg { color: var(--text); } }
+
+/* ---------- header buttons ---------- */
+.tb-btn {
+  display: inline-grid; place-items: center; width: 38px; height: 38px; padding: 0;
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text-2);
+  transition: background .15s, color .15s, border-color .15s, transform .15s;
+}
+.tb-btn svg { width: 17px; height: 17px; }
+.tb-btn:has(.tb-label) { display: inline-flex; gap: 7px; width: auto; padding: 0 14px 0 12px; font-size: 13.5px; font-weight: 500; }
+@media (hover: hover) and (pointer: fine) { .tb-btn:hover { color: var(--text); border-color: var(--border-strong); } }
+
+.saved-link { display: inline-flex; align-items: center; gap: 7px; background: transparent; border: 0; }
+.saved-link svg { width: 16px; height: 16px; }
+.saved-link[aria-pressed="true"] { background: var(--surface-2); color: var(--text); }
+.saved-link[aria-pressed="true"] svg { fill: currentColor; color: var(--brand); }
+.saved-count {
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; display: inline-grid; place-items: center;
+  background: var(--brand-solid); color: #fff; font: 600 11px/1 var(--font);
+}
+@media (max-width: 400px) {
+  /* The smallest phones can't fit sort, export and the view switch with labels; Export keeps its aria-label. */
+  .tb-label { display: none; }
+  .tb-btn:has(.tb-label) { width: 38px; padding: 0; justify-content: center; }
+}
+
+/* ---------- footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 18px 0 calc(18px + env(safe-area-inset-bottom));
+  font-size: 12.5px; line-height: 1.5; color: var(--text-3);
+}
+.footer-inner { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; }
+.footer-inner p:first-child { flex: 1 1 320px; min-width: 0; }
+
+/* ---------- back to top ---------- */
+.to-top {
+  position: fixed; right: 20px; bottom: 20px; z-index: 35;
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text);
+  box-shadow: var(--shadow); animation: pop .2s var(--ease); transition: background .15s, transform .15s;
+}
+@media (hover: hover) and (pointer: fine) { .to-top:hover { background: var(--surface-2); } }
+.to-top svg { width: 18px; height: 18px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1080px) {
+  .views button svg { display: none; } /* the words stay: three bare icons were a guessing game */
+}
+
+@media (max-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 20px; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr); }
+  .hero-inner > * { grid-column: 1; }
+  .hero-title { grid-row: auto; margin: 0 0 10px; font-size: clamp(30px, 6vw, 40px); }
+  .filters-open { display: inline-flex; }
+  /* Active filters get their own row, first: beside the sort, Filters and tabs there was no room to see them.
+     --tb-away is the height of the toolbar rows that scroll away under the header; the last row stays. */
+  .toolbar { --tb-pills: 0px; --tb-away: var(--tb-pills); top: calc(var(--header-h) - var(--tb-away)); flex-wrap: wrap; row-gap: 0; }
+  .toolbar:has(.active-filters:not([hidden])) { --tb-pills: 46px; }
+  .deep.deep-filters .toolbar { padding-top: 56px; } /* until the scripts fill the row in */
+  .toolbar:has(#sort:focus-visible, .active-filters :focus-visible) { top: var(--header-h); } /* never focus something out of sight */
+  .toolbar .active-filters { order: -1; flex: 1 0 100%; height: 46px; padding-bottom: 10px; }
+  .results-count { white-space: nowrap; }
+}
+/* The Filters button makes the row taller, more so on touch; the table header sticks right below it. */
+@media (max-width: 960px) { :root { --toolbar-h: 61px; } }
+@media (max-width: 960px) and (pointer: coarse) { :root { --toolbar-h: 65px; } }
+
+@media (max-width: 640px) {
+  .container { padding-inline: 16px; } /* not the shorthand, which also removed the space above the footer */
+  .layout { padding-top: 0; padding-bottom: 32px; }
+  .hero { padding: 32px 0 8px; }
+  .hero-lead { font-size: 15px; }
+  .brand-title { font-size: 14px; }
+  /* Phones: "Unofficial" goes under the name, so the name itself is never cut off. */
+  .brand { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; row-gap: 3px; align-items: center; }
+  .brand-tag { grid-column: 2; border: 0; padding: 0; color: var(--text-3); justify-self: start; }
+  /* The count and sort row leaves too; only Filters and the view tabs stay, so the controls don't cover a
+     quarter of the screen. */
+  .toolbar { --tb-away: calc(48px + var(--tb-pills)); }
+  .toolbar-right { display: contents; }
+  .toolbar-left { flex: 1; min-width: 0; height: 44px; margin-bottom: 4px; }
+  .toolbar-nav { display: flex; flex: 1 0 100%; align-items: center; justify-content: space-between; height: 44px; }
+  .sort-label { margin: 0 -4px 4px 0; }
+  .toolbar .select { margin-bottom: 4px; }
+  .toolbar .select select { padding: 0 18px 0 0; }
+  .toolbar .select::after { right: 2px; }
+  /* Graph view has no sort, so the toolbar fits on one row and the graph gets the space. */
+  .toolbar.is-graph { --tb-away: var(--tb-pills); }
+  .toolbar.is-graph .toolbar-nav { flex: none; gap: 12px; }
+  .toolbar.is-graph .views { gap: 14px; margin-left: 0; }
+  .toolbar.is-graph .filters-open svg { display: none; }
+  .toolbar.is-graph .filters-open { padding: 0 12px; }
+  .toolbar.is-graph .toolbar-left { margin-bottom: 0; }
+  .toolbar.is-graph .results-count { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* "407 entries" rather than a cut-off "407 of 918 en…" when the row is tight. */
+  .toolbar.is-graph .rc-of { display: none; }
+  .saved-text { display: none; }
+  .saved-link { padding: 7px 9px; }
+  .site-header .nav-link.saved-link { display: inline-flex; }
+  .site-footer { padding-top: 16px; }
+  .footer-inner { flex-direction: column; gap: 4px; padding-right: 52px; /* clear the back-to-top button */ }
+  .footer-inner p:first-child { flex-basis: auto; }
+}
+
+/* The narrowest phones: the name wraps instead of being cut off. */
+@media (max-width: 360px) {
+  .brand-title { font-size: 13.5px; line-height: 1.15; white-space: normal; }
+  .sort-label { display: none; } /* the menu has its own accessible name */
+}
+
+@media (pointer: coarse) {
+  .header-nav { gap: 0; margin-right: -10px; }
+  .nav-link { min-height: 44px; }
+  .saved-link { min-width: 44px; justify-content: center; }
+  .filters-open { height: 44px; }
+  .active-filters { gap: 8px; }
+  .pill-remove { position: relative; height: 36px; }
+  .pill-remove::after { content: ""; position: absolute; inset: -4px 0; }
+  .views button { min-height: 44px; }
+}

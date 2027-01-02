@@ -1,0 +1,76 @@
+/* Filters: a sticky sidebar on wide screens, a bottom sheet below 960px. */
+
+.filters {
+  position: sticky; top: var(--header-h);
+  max-height: calc(100vh - var(--header-h) - 8px); max-height: calc(100dvh - var(--header-h) - 8px);
+  display: flex; flex-direction: column;
+}
+.filters-head { display: flex; align-items: center; justify-content: space-between; flex: none; height: calc(var(--toolbar-h) - 1px); } /* its rule continues the toolbar's */
+.filters-title { font-size: 15px; font-weight: 600; }
+.filters-head .link-btn { padding: 0; line-height: 20px; } /* Reset appearing doesn't change the header height */
+.filters-close, .filters-foot { display: none; }
+/* No overscroll-behavior here: on desktop the wheel over the panel must carry on to the page. (Chrome
+   blocks it even when the panel has nothing to scroll.) The phone sheet sets it below. */
+.filters-body { overflow-y: auto; padding-right: 8px; margin-right: -8px; scrollbar-width: thin; }
+
+.facet { border: 0; margin: 0; padding: 11px 0 11px; border-top: 1px solid var(--border); min-width: 0; }
+.facet-title {
+  float: left; width: 100%; padding: 0; margin-bottom: 6px;
+  font-size: 13px; line-height: 1.4; font-weight: 600; color: var(--text-2);
+}
+.facet-options, .facet > .check { clear: both; }
+.facet-options { display: flex; flex-direction: column; gap: 1px; }
+
+/* position: relative keeps the hidden inputs inside the scrolling filter list. Without it they
+   are positioned against the sticky sidebar, escape its overflow clipping, and stretch the page
+   below the footer (blank space at the bottom when there are few results). */
+/* Labels wrap rather than truncate ("Faculty of Liberal Arts & Pro…" is hard to recognise), so
+   the box, dot, icon and count are pinned to the first line. */
+.check {
+  position: relative;
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 3px 8px; margin: 0 -8px; border-radius: var(--radius-sm);
+  cursor: pointer; user-select: none; font-size: 13.5px; line-height: 19px;
+}
+/* Bigger tap targets on touch screens. */
+@media (pointer: coarse) { .check { padding: 11px 8px; } .facet-options { gap: 0; } }
+@media (hover: hover) and (pointer: fine) { .check:hover { background: var(--surface-3); } .check:hover .check-count { color: var(--text-2); } }
+.check input { position: absolute; top: 0; left: 0; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.check-box {
+  width: 16px; height: 16px; margin-top: 2px; border-radius: var(--radius-xs); border: 1.5px solid var(--border-control);
+  background: var(--surface); flex-shrink: 0; display: grid; place-items: center;
+  transition: background .12s, border-color .12s;
+}
+.check input:checked + .check-box { background: var(--text); border-color: var(--text); }
+.check input:checked + .check-box::after {
+  content: ""; width: 8px; height: 4.5px; border: 2px solid var(--bg); border-top: 0; border-right: 0;
+  transform: translateY(-1px) rotate(-45deg);
+}
+.check input:focus-visible + .check-box { outline: 2px solid var(--focus); outline-offset: 2px; }
+.check-label { flex: 1; min-width: 0; color: var(--text); overflow-wrap: anywhere; }
+.check-count { font-size: 12.5px; line-height: 20px; color: var(--text-3); }
+.check.is-zero .check-label { color: var(--text-3); }
+.check.is-disabled { cursor: not-allowed; }
+@media (hover: hover) and (pointer: fine) { .check.is-disabled:hover { background: none; } }
+.check.is-disabled .check-box { opacity: .45; }
+/* Verification facet uses the same icons as the List view, so the sidebar doubles as a legend. */
+.check .facet-ic { display: inline-grid; place-items: center; width: 14px; height: 14px; margin: 3px -2px 0; background: none; }
+.check .facet-ic svg { width: 14px; height: 14px; stroke-width: 2.3; }
+.check > .dot { margin-top: 6px; }
+@media (max-width: 960px) {
+  .filters {
+    position: fixed; top: auto; left: 0; right: 0; bottom: 0; z-index: 70;
+    max-height: 85vh; max-height: 85dvh; background: var(--surface);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: var(--shadow-lg);
+    transform: translateY(105%); visibility: hidden;
+    transition: transform .3s var(--ease-drawer), visibility 0s linear .3s;
+  }
+  .filters.is-open { transform: none; visibility: visible; transition: transform .3s var(--ease-drawer); }
+  .filters-head { height: auto; padding: 14px 16px 10px 20px; border-bottom: 1px solid var(--border); gap: 12px; }
+  .filters-head .filters-title { flex: 1; }
+  .filters-close { display: inline-grid; }
+  .filters-body { padding: 0 20px; margin: 0; overscroll-behavior: contain; }
+  .facet:first-child { border-top: 0; }
+  .filters-foot { display: block; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); }
+  .scrim { z-index: 65; }
+}

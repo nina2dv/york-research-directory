@@ -1,0 +1,161 @@
+/* Page defaults and the small parts every view shares. */
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+/* No tabular-nums anywhere: Public Sans draws tabular figures typewriter-wide, so counts looked like another font. */
+::selection { background: color-mix(in srgb, var(--brand) 22%, transparent); }
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+/* Keep keyboard focus in the results clear of the sticky header. This is a scroll-margin on those
+   elements, not scroll-padding on <html>: with page-wide padding, the browser treats the search
+   boxes (in the sticky header, or near the top) as hidden and scrolls the page on every keystroke. */
+main :where(a, button, input:not([type="search"]), select, textarea, [tabindex]) { scroll-margin-top: calc(var(--header-h) + 72px); }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body.no-scroll { overflow: hidden; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+input, textarea { caret-color: var(--brand); }
+button { cursor: pointer; }
+a, button, summary, label, select { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button, summary { -webkit-user-select: none; user-select: none; }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+mark { background: var(--mark); color: var(--text); border-radius: 3px; padding: 0 1px; } /* full-strength text: muted grey on yellow fails contrast */
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+[hidden] { display: none !important; }
+.muted { color: var(--text-3); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: 16px; top: -48px; z-index: 100;
+  background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: var(--radius-sm);
+  text-decoration: none; font-weight: 600;
+}
+.skip-link:focus { top: 12px; }
+
+.container { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 28px; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 40px; padding: 0 16px; border-radius: var(--radius-sm);
+  border: 1px solid transparent; font-weight: 500; font-size: 14px;
+  text-decoration: none; white-space: nowrap;
+  transition: background .15s, border-color .15s, color .15s, transform .15s var(--ease-out);
+}
+.btn:active { transform: scale(.96); }
+.btn svg { width: 17px; height: 17px; }
+.btn-primary { background: var(--text); color: var(--bg); }
+/* Hover styles only where hover is real: on touch screens a tap would leave them stuck on. */
+@media (hover: hover) and (pointer: fine) { .btn-primary:hover { background: color-mix(in srgb, var(--text) 85%, var(--bg)); } }
+.btn-secondary { background: var(--surface); border-color: var(--border-strong); color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .btn-secondary:hover { background: var(--surface-2); } }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-block { width: 100%; }
+
+.icon-btn {
+  display: inline-grid; place-items: center; width: 36px; height: 36px;
+  border-radius: var(--radius-sm); border: 1px solid transparent; background: transparent; color: var(--text-2);
+  transition: background .15s, color .15s, transform .15s var(--ease-out);
+}
+.icon-btn:active, .tb-btn:active, .pill-remove:active, .to-top:active,
+.views button:active, .g-modes button:active, button.nav-link:active { transform: scale(.96); }
+@media (hover: hover) and (pointer: fine) { .icon-btn:hover { background: var(--surface-2); color: var(--text); } }
+.icon-btn:disabled { opacity: .3; pointer-events: none; }
+.icon-btn svg { width: 18px; height: 18px; }
+
+.link-btn { background: none; border: 0; padding: 4px 0; color: var(--text-2); font-weight: 500; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
+@media (hover: hover) and (pointer: fine) { .link-btn:hover { color: var(--text); text-decoration-color: currentColor; } }
+
+/* ---------- dots, tags, status labels ---------- */
+.dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--c, var(--f0)); }
+
+/* status */
+.status { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px; border-radius: var(--radius-xs); font-size: 12px; font-weight: 500; white-space: nowrap; }
+.status svg { width: 13px; height: 13px; stroke-width: 2.25; }
+.status-verified { color: var(--ok); background: var(--ok-soft); }
+.status-partial { color: var(--warn); background: var(--warn-soft); }
+.status-flagged, .status-unverifiable { color: var(--bad); background: var(--bad-soft); }
+.status-icon { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; }
+.status-icon svg { width: 13px; height: 13px; stroke-width: 2.4; }
+.status-icon.status-verified { background: transparent; }
+
+/* "Taking students": quiet green text, no box, so it doesn't compete with the title. */
+.open-badge { align-self: flex-start; font-size: 12.5px; font-weight: 500; line-height: 1.4; color: var(--ok); }
+.open-badge::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: currentColor; vertical-align: 1px; }
+.open-date { font-weight: 400; color: var(--text-3); }
+
+/* ---------- select ---------- */
+.select { position: relative; display: inline-flex; }
+/* Explicit colours so the native option list matches the theme (Windows dark mode). */
+.select option { background: var(--surface); color: var(--text); }
+.select select {
+  appearance: none; height: 38px; padding: 0 34px 0 14px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--text); font-size: 13.5px; font-weight: 500; cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) { .select select:hover { border-color: var(--border-strong); } }
+.select::after {
+  content: ""; position: absolute; right: 14px; top: 50%; width: 6px; height: 6px; margin-top: -4px;
+  border: solid var(--text-3); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); pointer-events: none;
+}
+
+/* ---------- save button ---------- */
+.save-btn {
+  position: relative; z-index: 2;
+  display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0;
+  border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-3);
+  transition: background .15s, color .15s, transform .15s;
+}
+.save-btn svg { width: 16px; height: 16px; }
+@media (hover: hover) and (pointer: fine) { .save-btn:hover { background: var(--surface-2); color: var(--text); } }
+.save-btn:active { transform: scale(.96); }
+.save-btn[aria-pressed="true"] { color: var(--brand); }
+.save-btn[aria-pressed="true"] svg { fill: currentColor; }
+/* Only on the click that saves; a saved card that is merely re-rendered shouldn't pop. */
+.save-btn.just-saved[aria-pressed="true"] { animation: save-pop .3s var(--ease); }
+@keyframes save-pop { 50% { transform: scale(1.18); } }
+.drawer .save-btn { width: 36px; height: 36px; }
+.drawer .save-btn svg { width: 18px; height: 18px; }
+
+/* ---------- keyboard hints, spinner ---------- */
+kbd.k { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; font: 500 12px/1 var(--font); border: 1px solid var(--border-strong); border-radius: 5px; color: var(--text); background: var(--surface-2); }
+.spinner { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--border-strong); border-top-color: var(--text-2); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- shared animations ---------- */
+@keyframes fade { from { opacity: 0; } }
+@keyframes slide-in { from { transform: translateX(40px); opacity: 0; } }
+@keyframes pop { from { transform: translate(var(--tx, 0), 6px) scale(.98); opacity: 0; } }
+/* Reduced motion means no movement, not no feedback: colour and opacity changes stay, surfaces
+   fade in instead of popping, and the loading spinner keeps turning (slowly) so it doesn't look stuck. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-property: color, background-color, border-color, opacity !important;
+  }
+  .drawer, .modal[open], .toast, .suggest, .to-top, .drawer-scrim, .scrim { animation: fade .15s ease-out !important; }
+  .spinner { animation: spin 1.6s linear infinite !important; }
+}
+
+/* Touch: small buttons get a target about 44px tall. The save button only reaches 1px left, so it never
+   overlaps the status badge beside it.  */
+@media (pointer: coarse) {
+  .icon-btn, .drawer .save-btn { width: 44px; height: 44px; }
+  .link-btn { position: relative; }
+  .link-btn::after { content: ""; position: absolute; inset: -8px 0; }
+  .select select { height: 44px; font-size: 16px; } /* 16px stops iOS Safari zooming the page on focus */
+  .save-btn::after { content: ""; position: absolute; inset: -7px -7px -7px -1px; }
+}

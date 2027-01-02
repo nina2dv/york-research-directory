@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>York Research Directory (unofficial)</title>
+  <meta name="description" content="An unofficial directory of research labs, groups, centres and projects at York University.">
+  <!-- Keep the site out of Google and Bing for now. The rule names those crawlers, not "robots", so link-preview
+       crawlers (LinkedIn, Slack, etc.) are not told to skip the page. -->
+  <meta name="googlebot" content="noindex">
+  <meta name="bingbot" content="noindex">
+  <link rel="canonical" href="https://nina2dv.github.io/york-research-directory/">
+  <!-- Link previews (chat apps, social sites). The image is made from scripts/og-card.html. These point at the
+       GitHub Pages copy: LinkedIn distrusts free workers.dev addresses, so shared links should use github.io. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="York Research Directory (unofficial)">
+  <meta property="og:title" content="York Research Directory (unofficial)">
+  <meta property="og:description" content="An unofficial directory of research labs, groups, centres and projects at York University.">
+  <meta property="og:url" content="https://nina2dv.github.io/york-research-directory/">
+  <meta property="og:image" content="https://nina2dv.github.io/york-research-directory/assets/img/og-v2.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A network of coloured dots linked by lines, like the directory’s graph view.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121214'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23e31837'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/public-sans-latin-v21.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css?v=4193686bb8">
+  <link rel="stylesheet" href="assets/css/base.css?v=7f9899fe40">
+  <link rel="stylesheet" href="assets/css/layout.css?v=5cc304d7a4">
+  <link rel="stylesheet" href="assets/css/search.css?v=1afeebbc92">
+  <link rel="stylesheet" href="assets/css/filters.css?v=c9950468db">
+  <link rel="stylesheet" href="assets/css/results.css?v=cc4f63a0ae">
+  <link rel="stylesheet" href="assets/css/graph.css?v=a23bb085bb">
+  <link rel="stylesheet" href="assets/css/panels.css?v=699a79cd30">
+  <link rel="stylesheet" href="assets/css/print.css?v=d5d4476509">
+  <link rel="preload" href="assets/data/labs.js?v=8af1ba6541" as="script">
+  <!-- Written by scripts/stamp_assets.py: the import map gives every module a versioned URL, and the
+       modulepreload links fetch all modules at once instead of one import level at a time. -->
+  <!-- build:importmap --><script type="importmap">
+{
+  "imports": {
+    "./assets/js/cards.js": "./assets/js/cards.js?v=c914a697c7",
+    "./assets/js/data.js": "./assets/js/data.js?v=980f239568",
+    "./assets/js/drawer.js": "./assets/js/drawer.js?v=a759fa81a9",
+    "./assets/js/facets.js": "./assets/js/facets.js?v=05f3e37cf3",
+    "./assets/js/feedback.js": "./assets/js/feedback.js?v=e2530f76a9",
+    "./assets/js/graph-model.js": "./assets/js/graph-model.js?v=45dd1090fe",
+    "./assets/js/graph-physics.js": "./assets/js/graph-physics.js?v=2d22c8f23d",
+    "./assets/js/graph-view.js": "./assets/js/graph-view.js?v=6812b85839",
+    "./assets/js/graph.js": "./assets/js/graph.js?v=3055ad24c1",
+    "./assets/js/header-search.js": "./assets/js/header-search.js?v=49be076b3b",
+    "./assets/js/home.js": "./assets/js/home.js?v=a2188b8261",
+    "./assets/js/labels.js": "./assets/js/labels.js?v=5d61876777",
+    "./assets/js/openings.js": "./assets/js/openings.js?v=f85ce88fd1",
+    "./assets/js/people.js": "./assets/js/people.js?v=2be287debc",
+    "./assets/js/results.js": "./assets/js/results.js?v=1ae2c69fa3",
+    "./assets/js/saved.js": "./assets/js/saved.js?v=e23d8a2454",
+    "./assets/js/search.js": "./assets/js/search.js?v=3c68de1fb3",
+    "./assets/js/shortcuts.js": "./assets/js/shortcuts.js?v=72671d49f3",
+    "./assets/js/state.js": "./assets/js/state.js?v=3ac882e84b",
+    "./assets/js/suggest.js": "./assets/js/suggest.js?v=9884df8cf6",
+    "./assets/js/ui.js": "./assets/js/ui.js?v=9f2f48ab46",
+    "./assets/js/util.js": "./assets/js/util.js?v=750f6b3b1e",
+    "./assets/data/graph-layout-people.js": "./assets/data/graph-layout-people.js?v=d62d3546eb",
+    "./assets/data/graph-layout-structure.js": "./assets/data/graph-layout-structure.js?v=6753a297cc",
+    "./assets/data/graph-layout-topics-people.js": "./assets/data/graph-layout-topics-people.js?v=e29b037423",
+    "./assets/data/graph-layout-topics.js": "./assets/data/graph-layout-topics.js?v=d311cd7c6c"
+  }
+}
+  </script>
+  <link rel="modulepreload" href="./assets/js/cards.js?v=c914a697c7">
+  <link rel="modulepreload" href="./assets/js/data.js?v=980f239568">
+  <link rel="modulepreload" href="./assets/js/drawer.js?v=a759fa81a9">
+  <link rel="modulepreload" href="./assets/js/facets.js?v=05f3e37cf3">
+  <link rel="modulepreload" href="./assets/js/feedback.js?v=e2530f76a9">
+  <link rel="modulepreload" href="./assets/js/graph-view.js?v=6812b85839">
+  <link rel="modulepreload" href="./assets/js/header-search.js?v=49be076b3b">
+  <link rel="modulepreload" href="./assets/js/home.js?v=a2188b8261">
+  <link rel="modulepreload" href="./assets/js/labels.js?v=5d61876777">
+  <link rel="modulepreload" href="./assets/js/main.js?v=a873734e91">
+  <link rel="modulepreload" href="./assets/js/openings.js?v=f85ce88fd1">
+  <link rel="modulepreload" href="./assets/js/people.js?v=2be287debc">
+  <link rel="modulepreload" href="./assets/js/results.js?v=1ae2c69fa3">
+  <link rel="modulepreload" href="./assets/js/saved.js?v=e23d8a2454">
+  <link rel="modulepreload" href="./assets/js/search.js?v=3c68de1fb3">
+  <link rel="modulepreload" href="./assets/js/shortcuts.js?v=72671d49f3">
+  <link rel="modulepreload" href="./assets/js/state.js?v=3ac882e84b">
+  <link rel="modulepreload" href="./assets/js/suggest.js?v=9884df8cf6">
+  <link rel="modulepreload" href="./assets/js/ui.js?v=9f2f48ab46">
+  <link rel="modulepreload" href="./assets/js/util.js?v=750f6b3b1e">
+  <!-- /build:importmap -->
+  <script>
+    document.documentElement.classList.add('js'); // lets CSS hide the loading placeholders when scripts can't run
+    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    // The first entries and filters are already in this page (scripts/prerender.mjs), but they're the unfiltered
+    // ones. A link to a search, filter or other view shows placeholders until the scripts can draw it.
+    (() => {
+      const p = new URLSearchParams(location.search);
+      let view = p.get('view');
+      try { view ||= localStorage.getItem('view'); } catch (e) {}
+      if ((view && view !== 'cards') || ['q', 'fac', 'type', 'status', 'web', 'open', 'saved', 'list', 'sort'].some((k) => p.has(k))) {
+        document.documentElement.classList.add('deep');
+        // Active filters get a toolbar row of their own on phones and tablets: leave room for it (layout.css).
+        if (['q', 'fac', 'type', 'status', 'web', 'open', 'saved', 'list'].some((k) => p.has(k))) document.documentElement.classList.add('deep-filters');
+        // Matching people will show above the entries: leave room for them (results.css).
+        if (view !== 'graph' && (p.get('q') || p.get('open') === '1') && !['type', 'status', 'web', 'saved', 'list'].some((k) => p.has(k))) document.documentElement.classList.add('deep-people');
+      }
+      // Straight to the graph: fetch its scripts alongside the data instead of after it.
+      if (view === 'graph') {
+        const map = JSON.parse(document.querySelector('script[type=importmap]').textContent).imports;
+        const g = p.get('g'), who = g === 'people' || (!g && p.get('gp') === '1');
+        const layout = g === 'people' || g === 'structure' ? g : who ? 'topics-people' : 'topics';
+        const files = ['js/graph-model.js', 'js/graph.js', 'vendor/d3-view-7.9.0.min.js'];
+        if (!location.search.match(/[?&](q|fac|type|status|web|open|saved|list)=/)) files.push(`data/graph-layout-${layout}.js`);
+        for (const f of files) {
+          const src = `./assets/${f}`;
+          document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'script', href: map[src] || src }));
+        }
+      }
+      // Remember the last click on a control that can't work yet; main.js does it once it can.
+      addEventListener('click', (e) => {
+        if (window.earlyClick !== false) window.earlyClick = e.target.closest('.facet-options input, [data-browse], .topic-link, .views button, [data-open-about]') || window.earlyClick;
+      }, true);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to results</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="York Research Directory, Unofficial">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-title">York Research Directory</span>
+        <span class="brand-tag" title="An independent project, not affiliated with or endorsed by York University">Unofficial</span>
+      </a>
+      <form class="hsearch" id="hsearch" role="search" aria-label="Quick search" onsubmit="return false" inert>
+        <svg class="hsearch-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q2" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search…"
+               aria-label="Search the directory" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest2" tabindex="-1">
+        <div class="suggest" id="suggest2" role="listbox" aria-label="Suggestions" hidden></div>
+        <button type="button" class="hsearch-clear" id="clearSearch2" aria-label="Clear search" title="Clear search" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </form>
+      <nav class="header-nav" aria-label="Primary">
+        <button type="button" class="nav-link saved-link" id="savedToggle" aria-pressed="false" title="Show only your saved entries">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg>
+          <span class="saved-text">Saved</span><span class="saved-count" id="savedCount" hidden></span>
+        </button>
+        <button type="button" class="nav-link" data-open-about aria-haspopup="dialog" title="How to search, what the labels mean, shortcuts (?)">Help</button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-inner">
+      <h1 class="hero-title" id="heroTitle">Research at York</h1>
+      <p class="hero-lead"><!-- build:count -->918<!-- /build:count --> labs, groups, centres and projects across York’s faculties. Search by topic, person or department.</p>
+
+      <form class="search" role="search" id="searchForm" onsubmit="return false">
+        <label for="q" class="sr-only">Search the directory</label>
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" name="q" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Try “robotics” or a surname"
+               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest1">
+        <div class="suggest" id="suggest1" role="listbox" aria-label="Suggestions" hidden></div>
+        <button type="button" class="search-clear" id="clearSearch" aria-label="Clear search" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <kbd class="search-kbd" id="searchHint" title="Press / to search">/</kbd>
+      </form>
+
+      <div class="topics" role="group" aria-labelledby="topicsLabel">
+        <span class="topics-label" id="topicsLabel">Popular</span>
+        <div class="topics-list" id="popularTopics"><!-- build:topics --><button type="button" class="topic-link" data-topic="machine learning">machine learning</button><button type="button" class="topic-link" data-topic="artificial intelligence">artificial intelligence</button><button type="button" class="topic-link" data-topic="climate change">climate change</button><button type="button" class="topic-link" data-topic="virtual reality">virtual reality</button><button type="button" class="topic-link" data-topic="health equity">health equity</button><button type="button" class="topic-link" data-topic="intersectionality">intersectionality</button><button type="button" class="topic-link" data-topic="COVID-19">COVID-19</button><button type="button" class="topic-link" data-topic="social justice">social justice</button><!-- /build:topics --></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container layout" id="main">
+    <aside class="filters" id="filters" aria-label="Filters">
+      <div class="filters-head">
+        <h2 class="filters-title">Filters</h2>
+        <button type="button" class="link-btn" id="clearAllSide" hidden>Clear filters</button>
+        <button type="button" class="icon-btn filters-close" id="closeFilters" aria-label="Close filters">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <!-- Students first: most visitors who filter are looking for a supervisor. -->
+      <div class="filters-body" role="group" aria-label="Filter options">
+        <fieldset class="facet">
+          <legend class="facet-title">Students</legend>
+          <div class="facet-options" id="facet-open"><!-- build:facet-open --><label class="check" for="f-open" title="The lab or its lead says they are taking students. Most say nothing either way."> <input type="checkbox" id="f-open" data-flag="open"><span class="check-box" aria-hidden="true"></span> <span class="check-label">Taking students</span><span class="check-count">118</span> </label><!-- /build:facet-open --></div>
+        </fieldset>
+        <fieldset class="facet">
+          <legend class="facet-title">Faculty / unit</legend>
+          <div class="facet-options" id="facet-fac"><!-- build:facet-fac --><label class="check" for="f-fac-Lassonde-School-of-Engineering" title="Lassonde (Engineering)"> <input type="checkbox" id="f-fac-Lassonde-School-of-Engineering" data-facet="fac" value="Lassonde School of Engineering"><span class="check-box" aria-hidden="true"></span> <span class="dot" style="--c:var(--f1)"></span><span class="check-label">Lassonde (Engineering)</span><span class="check-count">175</span> </label><label class="check" for="f-fac-Faculty-of-Health" title="Health"> <input type="checkbox" id="f-fac-Faculty-of-Health" data-facet="fac" value="Faculty of Health"><span class="check-box" aria-hidden="true"></span> <span class="dot" style="--c:var(--f2)"></span><span class="check-label">Health</span><span class="check-count">159</span> </label><label class="check" for="f-fac-Research-Centres-Institutes" title="Research Centres &amp; ORUs"> <input type="checkbox" id="f-fac-Research-Centres-Institutes" data-facet="fac" value="Research Centres &amp; Institutes"><span class="check-box" aria-hidden="true"></span> <span class="dot" style="--c:var(--f7)"></span><span class="check-label">Research Centres &amp; ORUs</span><span class="check-count">150</span> </label><label class="check" for="f-fac-Faculty-of-Liberal-Arts-Professional-Studies" title="LA&amp;PS (Liberal Arts)"> <input type="checkbox" id="f-fac-Faculty-of-Liberal-Arts-Professional-Studies" data-facet="fac" value="Faculty of Liberal Arts &amp; Professional Studies"><span class="check-box" aria-hidden="true"></span> <span class="dot" style="--c:var(--f4)"></span><span class="check-label">LA&amp;PS (Liberal Arts)</span><span class="check-count">126</span> </label><label class="check" for="f-fac-Faculty-of-Science" title="Science"> <input type="checkbox" id="f-fac-Faculty-of-Science" data-facet="fac" value="Faculty of Science"><span class="check-box" aria-hidden="true"></span> <span class="dot" style="--c:var(--f3)"></span><span class="check-label">Science</span><span class="check-count">117</span> </label><label class="check" for="f-fac-Faculty-of-Environmental-Urban-Change" title="EUC (Environment)"> <input type="checkbox" id="f-fac-Faculty-of-Environmental-Urban-Change" data-facet="fac" value="Faculty of Environmental &amp; Urban Change"><span class="check-box" aria-hidden="true"></span> <span class="dot" style="--c:var(--f6)"></span><span class="check-label">EUC (Environment)</span><span class="check-count">85</span> </label><label class="check" for="f-fac-School-of-the-Arts-Media-Performance-Design" title="AMPD (Arts &amp; Design)"> <input type="checkbox" id="f-fac-School-of-the-Arts-Media-Performance-Design" data-facet="fac" value="School of the Arts, Media, Performance &amp; Design"><span class="check-box" aria-hidden="true"></span> <span class="dot" style="--c:var(--f5)"></span><span class="check-label">AMPD (Arts &amp; Design)</span><span class="check-count">60</span> </label><label class="check" for="f-fac-Osgoode-Hall-Law-School" title="Osgoode (Law)"> <input type="checkbox" id="f-fac-Osgoode-Hall-Law-School" data-facet="fac" value="Osgoode Hall Law School"><span class="check-box" aria-hidden="true"></span> <span class="dot" style="--c:var(--f9)"></span><span class="check-label">Osgoode (Law)</span><span class="check-count">33</span> </label><label class="check" for="f-fac-Schulich-School-of-Business" title="Schulich (Business)"> <input type="checkbox" id="f-fac-Schulich-School-of-Business" data-facet="fac" value="Schulich School of Business"><span class="check-box" aria-hidden="true"></span> <span class="dot" style="--c:var(--f8)"></span><span class="check-label">Schulich (Business)</span><span class="check-count">29</span> </label><label class="check" for="f-fac-Faculty-of-Education" title="Education"> <input type="checkbox" id="f-fac-Faculty-of-Education" data-facet="fac" value="Faculty of Education"><span class="check-box" aria-hidden="true"></span> <span class="dot" style="--c:var(--f10)"></span><span class="check-label">Education</span><span class="check-count">24</span> </label><label class="check" for="f-fac-Glendon-College" title="Glendon College"> <input type="checkbox" id="f-fac-Glendon-College" data-facet="fac" value="Glendon College"><span class="check-box" aria-hidden="true"></span> <span class="dot" style="--c:var(--f11)"></span><span class="check-label">Glendon College</span><span class="check-count">14</span> </label><label class="check" for="f-fac-University-wide-Other" title="University-wide &amp; Other"> <input type="checkbox" id="f-fac-University-wide-Other" data-facet="fac" value="University-wide &amp; Other"><span class="check-box" aria-hidden="true"></span> <span class="dot" style="--c:var(--f0)"></span><span class="check-label">University-wide &amp; Other</span><span class="check-count">8</span> </label><!-- /build:facet-fac --></div>
+        </fieldset>
+        <fieldset class="facet">
+          <legend class="facet-title">Type</legend>
+          <div class="facet-options" id="facet-type"><!-- build:facet-type --><label class="check" for="f-type-Lab" title="Lab: A lab, laboratory or collaboratory, usually led by one or more faculty members."> <input type="checkbox" id="f-type-Lab" data-facet="type" value="Lab"><span class="check-box" aria-hidden="true"></span> <span class="check-label">Lab</span><span class="check-count">324</span> </label><label class="check" for="f-type-Project" title="Project: A specific project, research-creation work, archive, repository or podcast."> <input type="checkbox" id="f-type-Project" data-facet="type" value="Project"><span class="check-box" aria-hidden="true"></span> <span class="check-label">Project</span><span class="check-count">251</span> </label><label class="check" for="f-type-Network-Cluster" title="Network / Cluster: A network, cluster, consortium, partnership or working group spanning several researchers or institutions."> <input type="checkbox" id="f-type-Network-Cluster" data-facet="type" value="Network / Cluster"><span class="check-box" aria-hidden="true"></span> <span class="check-label">Network / Cluster</span><span class="check-count">104</span> </label><label class="check" for="f-type-Centre-Institute" title="Centre / Institute: A research centre, institute, Organized Research Unit (ORU) or museum."> <input type="checkbox" id="f-type-Centre-Institute" data-facet="type" value="Centre / Institute"><span class="check-box" aria-hidden="true"></span> <span class="check-label">Centre / Institute</span><span class="check-count">83</span> </label><label class="check" for="f-type-Research-Group" title="Research Group: A research group, team or unit."> <input type="checkbox" id="f-type-Research-Group" data-facet="type" value="Research Group"><span class="check-box" aria-hidden="true"></span> <span class="check-label">Research Group</span><span class="check-count">79</span> </label><label class="check" for="f-type-Program-Initiative" title="Program / Initiative: A program, clinic, initiative, research chair, training program or office."> <input type="checkbox" id="f-type-Program-Initiative" data-facet="type" value="Program / Initiative"><span class="check-box" aria-hidden="true"></span> <span class="check-label">Program / Initiative</span><span class="check-count">45</span> </label><label class="check" for="f-type-Facility-Hub" title="Facility / Hub: Shared research infrastructure: a facility, station, observatory, studio or hub."> <input type="checkbox" id="f-type-Facility-Hub" data-facet="type" value="Facility / Hub"><span class="check-box" aria-hidden="true"></span> <span class="check-label">Facility / Hub</span><span class="check-count">32</span> </label><!-- /build:facet-type --></div>
+        </fieldset>
+        <fieldset class="facet">
+          <legend class="facet-title">Verification</legend>
+          <div class="facet-options" id="facet-status"><!-- build:facet-status --><label class="check" for="f-status-verified" title="Verified: Checked against official York or lab sources."> <input type="checkbox" id="f-status-verified" data-facet="status" value="verified"><span class="check-box" aria-hidden="true"></span> <span class="facet-ic status-verified" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="check-label">Verified</span><span class="check-count">665</span> </label><label class="check" for="f-status-partial" title="Partially verified: Some details could not be confirmed from a primary source."> <input type="checkbox" id="f-status-partial" data-facet="status" value="partial"><span class="check-box" aria-hidden="true"></span> <span class="facet-ic status-partial" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg></span><span class="check-label">Partial</span><span class="check-count">205</span> </label><label class="check" for="f-status-flagged" title="May be inactive or not York-based: Possibly defunct, or based outside York with only a York affiliation."> <input type="checkbox" id="f-status-flagged" data-facet="status" value="flagged"><span class="check-box" aria-hidden="true"></span> <span class="facet-ic status-flagged" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><span class="check-label">May be inactive</span><span class="check-count">43</span> </label><label class="check" for="f-status-unverifiable" title="Unverified: No current source could be found to confirm this entry."> <input type="checkbox" id="f-status-unverifiable" data-facet="status" value="unverifiable"><span class="check-box" aria-hidden="true"></span> <span class="facet-ic status-unverifiable" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.2-2.4 3.7M12 17h.01"/></svg></span><span class="check-label">Unverified</span><span class="check-count">5</span> </label><!-- /build:facet-status --></div>
+        </fieldset>
+      </div>
+      <div class="filters-foot">
+        <button type="button" class="btn btn-primary btn-block" id="applyFilters">Show results</button>
+      </div>
+    </aside>
+    <div class="scrim" id="filtersScrim" hidden></div>
+
+    <section class="results" id="results" aria-labelledby="resultsHeading" tabindex="-1">
+      <div class="toolbar" id="toolbar">
+        <div class="toolbar-left">
+          <h2 id="resultsHeading" class="results-count"><span class="results-loading">Loading entries…</span><span class="first-screen"><!-- build:heading --><strong>918</strong> entries<!-- /build:heading --></span></h2>
+          <p class="sr-only" id="resultsLive" aria-live="polite"></p>
+        </div>
+        <!-- Active filters sit in the toolbar row, so adding one doesn't push the results down. -->
+        <div class="active-filters" id="activeFilters" hidden></div>
+        <div class="toolbar-right">
+          <label class="sort-label" for="sort" id="sortLabel">Sort</label>
+          <span class="select" id="sortWrap">
+            <select id="sort" aria-label="Sort">
+              <option value="relevance">Best match</option>
+              <option value="az">Name A–Z</option>
+              <option value="za">Name Z–A</option>
+              <option value="faculty">Faculty</option>
+              <option value="type">Type</option>
+              <option value="lead">Lead A–Z</option>
+            </select>
+          </span>
+          <button type="button" class="tb-btn" id="exportCsv" hidden title="Download these results as a CSV spreadsheet" aria-label="Export results as CSV">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            <span class="tb-label" aria-hidden="true">CSV</span>
+          </button>
+          <!-- On phones this row is the part of the toolbar that stays in view (layout.css). -->
+          <div class="toolbar-nav">
+            <button type="button" class="btn btn-secondary filters-open" id="openFilters" aria-controls="filters" aria-expanded="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+              Filters <span class="badge-count" id="filterCount" hidden></span>
+            </button>
+            <div class="views" role="group" aria-label="View">
+              <button type="button" data-view="cards" aria-pressed="true" title="Cards (1)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+                <span>Cards</span>
+              </button>
+              <button type="button" data-view="list" aria-pressed="false" title="List (2)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+                <span>List</span>
+              </button>
+              <button type="button" data-view="graph" aria-pressed="false" title="Graph (3)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="6" r="2"/><circle cx="13" cy="18" r="2.5"/><path d="M8.4 7.0 16 6.2M7.2 9.2l4.6 6.6M17.3 7.9l-3.4 7.8"/></svg>
+                <span>Graph</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="people-results" id="peopleResults" aria-label="Matching people" hidden></section>
+
+      <section class="browse" id="browse" aria-labelledby="browseTitle">
+        <div class="browse-head">
+          <h3 id="browseTitle">Browse by faculty</h3>
+          <p>Pick a faculty to see its labs, groups and projects.</p>
+        </div>
+        <div class="browse-grid" id="browseGrid"><!-- build:browse --><button type="button" class="tile" data-browse="Lassonde School of Engineering" style="--c:var(--f1)"> <span class="tile-top"><span class="dot"></span><span class="tile-name">Lassonde School of Engineering</span><span class="tile-count">175</span></span> <span class="tile-meta">84 labs · machine learning, artificial intelligence, computer vision</span> </button><button type="button" class="tile" data-browse="Faculty of Health" style="--c:var(--f2)"> <span class="tile-top"><span class="dot"></span><span class="tile-name">Faculty of Health</span><span class="tile-count">159</span></span> <span class="tile-meta">105 labs · aging, health equity, older adults</span> </button><button type="button" class="tile" data-browse="Research Centres &amp; Institutes" style="--c:var(--f7)"> <span class="tile-top"><span class="dot"></span><span class="tile-name">Research Centres &amp; Institutes</span><span class="tile-count">150</span></span> <span class="tile-meta">14 labs · global health, health equity, planetary health</span> </button><button type="button" class="tile" data-browse="Faculty of Liberal Arts &amp; Professional Studies" style="--c:var(--f4)"> <span class="tile-top"><span class="dot"></span><span class="tile-name">Faculty of Liberal Arts &amp; Professional Studies</span><span class="tile-count">126</span></span> <span class="tile-meta">22 labs · focus groups, climate change, artificial intelligence</span> </button><button type="button" class="tile" data-browse="Faculty of Science" style="--c:var(--f3)"> <span class="tile-top"><span class="dot"></span><span class="tile-name">Faculty of Science</span><span class="tile-count">117</span></span> <span class="tile-meta">65 labs · machine learning, molecular biology, mass spectrometry</span> </button><button type="button" class="tile" data-browse="Faculty of Environmental &amp; Urban Change" style="--c:var(--f6)"> <span class="tile-top"><span class="dot"></span><span class="tile-name">Faculty of Environmental &amp; Urban Change</span><span class="tile-count">85</span></span> <span class="tile-meta">6 labs · Toronto, climate change, COVID-19</span> </button><button type="button" class="tile" data-browse="School of the Arts, Media, Performance &amp; Design" style="--c:var(--f5)"> <span class="tile-top"><span class="dot"></span><span class="tile-name">School of the Arts, Media, Performance &amp; Design</span><span class="tile-count">60</span></span> <span class="tile-meta">16 labs · media arts, virtual reality, augmented reality</span> </button><button type="button" class="tile" data-browse="Osgoode Hall Law School" style="--c:var(--f9)"> <span class="tile-top"><span class="dot"></span><span class="tile-name">Osgoode Hall Law School</span><span class="tile-count">33</span></span> <span class="tile-meta">3 labs · access to justice, human rights, corporate governance</span> </button><button type="button" class="tile" data-browse="Schulich School of Business" style="--c:var(--f8)"> <span class="tile-top"><span class="dot"></span><span class="tile-name">Schulich School of Business</span><span class="tile-count">29</span></span> <span class="tile-meta">12 labs · consumer behaviour, artificial intelligence, sustainability</span> </button><button type="button" class="tile" data-browse="Faculty of Education" style="--c:var(--f10)"> <span class="tile-top"><span class="dot"></span><span class="tile-name">Faculty of Education</span><span class="tile-count">24</span></span> <span class="tile-meta">3 labs · music education, documentary film, teacher education</span> </button><button type="button" class="tile" data-browse="Glendon College" style="--c:var(--f11)"> <span class="tile-top"><span class="dot"></span><span class="tile-name">Glendon College</span><span class="tile-count">14</span></span> <span class="tile-meta">5 labs · translation studies, episodic memory, language contact</span> </button><button type="button" class="tile" data-browse="University-wide &amp; Other" style="--c:var(--f0)"> <span class="tile-top"><span class="dot"></span><span class="tile-name">University-wide &amp; Other</span><span class="tile-count">8</span></span> <span class="tile-meta">sustainability, repeat caesarean section, maternity care</span> </button><!-- /build:browse --></div>
+      </section>
+
+      <!-- Cards view -->
+      <noscript><p class="noscript-note">This directory needs JavaScript to search and list entries. Turn it on in your browser settings, then reload the page.</p></noscript>
+      <ul class="cards" id="cards" aria-busy="true">
+        <li class="card-skel" aria-hidden="true"></li><li class="card-skel" aria-hidden="true"></li><li class="card-skel" aria-hidden="true"></li>
+        <li class="card-skel" aria-hidden="true"></li><li class="card-skel" aria-hidden="true"></li><li class="card-skel" aria-hidden="true"></li>
+        <!-- build:cards --><li><article class="card" style="--c:var(--f4)"> <div class="card-top"> <span class="fac-tag" title="Faculty of Liberal Arts &amp; Professional Studies"><span class="dot" style="--c:var(--f4)"></span><span>LA&amp;PS</span><span class="sep">·</span><span>Project</span></span> <span class="card-actions"><span class="t-verif" title="Verified: Checked against official York or lab sources."><span class="status-icon status-verified" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t-verif-text">Verified</span></span><button type="button" class="save-btn" data-save="2slgbtq-poverty-in-canada-improving-livelihood-and-social-wellbeing" aria-pressed="false" aria-label="Save: 2SLGBTQ+ Poverty in Canada: Improving Livelihood and Social Wellbeing" title="Save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg></button></span> </div> <h3 class="card-title"><a class="card-link" href="#2slgbtq-poverty-in-canada-improving-livelihood-and-social-wellbeing" data-id="2slgbtq-poverty-in-canada-improving-livelihood-and-social-wellbeing">2SLGBTQ+ Poverty in Canada: Improving Livelihood and Social Wellbeing</a></h3> <div class="card-meta"> <span class="m-lead" title="Nick Mulé">Nick Mulé</span> <span title="School of Social Work">School of Social Work</span> </div> <p class="card-desc">2SLGBTQ+ Poverty in Canada is the first national study of poverty among Two-Spirit, lesbian, gay, bisexual, trans and queer people in Canada, led by Nick Mulé (York School of Social Work) and co-directed by Maryam Dilmaghani (Saint Mary’s…</p> <div class="card-tags"><span class="tag" title="2SLGBTQ+ poverty">2SLGBTQ+ poverty</span><span class="tag" title="social well-being">social well-being</span><span class="tag" title="poverty reduction">poverty reduction</span></div> </article></li><li><article class="card" style="--c:var(--f0)"> <div class="card-top"> <span class="fac-tag" title="University-wide &amp; Other"><span class="dot" style="--c:var(--f0)"></span><span>Other</span><span class="sep">·</span><span>Project</span></span> <span class="card-actions"><span class="t-verif" title="Verified: Checked against official York or lab sources."><span class="status-icon status-verified" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t-verif-text">Verified</span></span><button type="button" class="save-btn" data-save="a-trial-of-labour-or-repeat-cesarean-section-a-mixed-methods-study-exa" aria-pressed="false" aria-label="Save: A Trial of Labour or Repeat Cesarean Section? A Mixed Methods Study Examining Women’s Preferences and Providers’ Counsel" title="Save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg></button></span> </div> <h3 class="card-title"><a class="card-link" href="#a-trial-of-labour-or-repeat-cesarean-section-a-mixed-methods-study-exa" data-id="a-trial-of-labour-or-repeat-cesarean-section-a-mixed-methods-study-exa" title="A Trial of Labour or Repeat Cesarean Section? A Mixed Methods Study Examining Women’s Preferences and Providers’ Counsel">A Trial of Labour or Repeat Cesarean Section? A Mixed Methods Study Examining Women’s Preferences and Providers’ Counsel</a></h3> <div class="card-meta"> <span class="m-lead" title="Christine Kurtz Landy (PI, York University); Wendy Sword (Co-PI, McMaster University)">Christine Kurtz Landy; Wendy Sword</span> </div> <p class="card-desc">A mixed-methods study, led by PI Christine Kurtz Landy of York University with co-PI Wendy Sword (McMaster), that examines how Canadian women with one previous Caesarean section choose a delivery method and how maternity care providers…</p> <div class="card-tags"><span class="tag" title="vaginal birth after caesarean">vaginal birth after caesarean</span><span class="tag" title="repeat caesarean section">repeat caesarean section</span><span class="tag" title="maternity care">maternity care</span></div> </article></li><li><article class="card" style="--c:var(--f2)"> <div class="card-top"> <span class="fac-tag" title="Faculty of Health"><span class="dot" style="--c:var(--f2)"></span><span>Health</span><span class="sep">·</span><span>Lab</span></span> <span class="card-actions"><span class="t-verif" title="Verified: Checked against official York or lab sources."><span class="status-icon status-verified" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t-verif-text">Verified</span></span><button type="button" class="save-btn" data-save="abdul-sater-lab" aria-pressed="false" aria-label="Save: Abdul-Sater Lab" title="Save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg></button></span> </div> <h3 class="card-title"><a class="card-link" href="#abdul-sater-lab" data-id="abdul-sater-lab">Abdul-Sater Lab</a></h3> <div class="card-meta"> <span class="m-lead" title="Ali Abdul-Sater">Ali Abdul-Sater</span> <span title="School of Kinesiology &amp; Health Science">School of Kinesiology &amp; Health Science</span> </div> <span class="open-badge" title="A lead says they are taking graduate students. Checked Dec 2026; confirm before applying.">Taking students<span class="open-date"> · checked Dec 2026</span></span> <p class="card-desc">The Abdul-Sater Lab, led by Ali Abdul-Sater, studies how inflammation is regulated and explores ways to modulate the inflammatory response to devise new therapies for autoimmune diseases such as rheumatoid arthritis. Its research includes…</p> <div class="card-tags"><span class="tag" title="inflammation">inflammation</span><span class="tag" title="immunology">immunology</span><span class="tag" title="innate immunity">innate immunity</span></div> </article></li><li><article class="card" style="--c:var(--f3)"> <div class="card-top"> <span class="fac-tag" title="Faculty of Science"><span class="dot" style="--c:var(--f3)"></span><span>Science</span><span class="sep">·</span><span>Project</span></span> <span class="card-actions"><span class="t-verif" title="Partially verified: Some details could not be confirmed from a primary source."><span class="status-icon status-partial" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg></span><span class="t-verif-text">Partial</span></span><button type="button" class="save-btn" data-save="academic-integrity-archive" aria-pressed="false" aria-label="Save: Academic Integrity Archive" title="Save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg></button></span> </div> <h3 class="card-title"><a class="card-link" href="#academic-integrity-archive" data-id="academic-integrity-archive">Academic Integrity Archive</a></h3> <div class="card-meta"> <span class="m-lead" title="James Elwick">James Elwick</span> <span title="Science, Technology &amp; Society">Science, Technology &amp; Society</span> </div> <p class="card-desc">The Academic Integrity Archive is a research project by historian James Elwick (Associate Professor and Chair, Science, Technology and Society) on the history of students who cheat on tests and other school assessments in Canada. His…</p> <div class="card-tags"><span class="tag" title="academic integrity">academic integrity</span><span class="tag" title="academic misconduct">academic misconduct</span><span class="tag" title="history of cheating">history of cheating</span></div> </article></li><li><article class="card" style="--c:var(--f9)"> <div class="card-top"> <span class="fac-tag" title="Osgoode Hall Law School"><span class="dot" style="--c:var(--f9)"></span><span>Osgoode</span><span class="sep">·</span><span>Project</span></span> <span class="card-actions"><span class="t-verif" title="Verified: Checked against official York or lab sources."><span class="status-icon status-verified" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t-verif-text">Verified</span></span><button type="button" class="save-btn" data-save="access-to-algorithmic-justice-a2aj" aria-pressed="false" aria-label="Save: Access to Algorithmic Justice (A2AJ)" title="Save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg></button></span> </div> <h3 class="card-title"><a class="card-link" href="#access-to-algorithmic-justice-a2aj" data-id="access-to-algorithmic-justice-a2aj">Access to Algorithmic Justice (A2AJ)</a></h3> <div class="card-meta"> <span class="m-lead" title="Sean Rehaag; Simon Wallace">Sean Rehaag; Simon Wallace</span> <span title="Osgoode Hall Law School">Osgoode Hall Law School</span> </div> <p class="card-desc">Access to Algorithmic Justice (A2AJ) is a research and open-data initiative co-hosted by Osgoode Hall Law School and the Lincoln Alexander School of Law at Toronto Metropolitan University, with support from the Law Foundation of Ontario.…</p> <div class="card-tags"><span class="tag" title="access to justice">access to justice</span><span class="tag" title="open legal data">open legal data</span><span class="tag" title="legal AI">legal AI</span></div> </article></li><li><article class="card" style="--c:var(--f7)"> <div class="card-top"> <span class="fac-tag" title="Research Centres &amp; Institutes"><span class="dot" style="--c:var(--f7)"></span><span>Centres &amp; ORUs</span><span class="sep">·</span><span>Project</span></span> <span class="card-actions"><span class="t-verif" title="Partially verified: Some details could not be confirmed from a primary source."><span class="status-icon status-partial" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg></span><span class="t-verif-text">Partial</span></span><button type="button" class="save-btn" data-save="accessible-digital-research-spaces-for-black-female-scholars-in-social" aria-pressed="false" aria-label="Save: Accessible Digital Research Spaces for Black Female Scholars in Social Science Research" title="Save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg></button></span> </div> <h3 class="card-title"><a class="card-link" href="#accessible-digital-research-spaces-for-black-female-scholars-in-social" data-id="accessible-digital-research-spaces-for-black-female-scholars-in-social">Accessible Digital Research Spaces for Black Female Scholars in Social Science Research</a></h3> <div class="card-meta"> <span class="m-lead" title="Chika Maduakolam (Project Lead); Annie Bunting; Salewa Olawoye">Chika Maduakolam; Annie Bunting; Salewa Olawoye</span> <span title="Harriet Tubman Institute">Harriet Tubman Institute</span> </div> <p class="card-desc">A Digital Research Alliance of Canada-funded project based at the Tubman Institute with York University Libraries. It addresses barriers Black women scholars face in using research data infrastructure through training, mentorship and…</p> <div class="card-tags"><span class="tag" title="research data management">research data management</span><span class="tag" title="digital research infrastructure">digital research infrastructure</span><span class="tag" title="EDIA">EDIA</span></div> </article></li><li><article class="card" style="--c:var(--f6)"> <div class="card-top"> <span class="fac-tag" title="Faculty of Environmental &amp; Urban Change"><span class="dot" style="--c:var(--f6)"></span><span>EUC</span><span class="sep">·</span><span>Lab</span></span> <span class="card-actions"><span class="t-verif" title="Partially verified: Some details could not be confirmed from a primary source."><span class="status-icon status-partial" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg></span><span class="t-verif-text">Partial</span></span><button type="button" class="save-btn" data-save="accessible-technology-and-transportation-att-lab" aria-pressed="false" aria-label="Save: Accessible, Technology, and Transportation (ATT) Lab" title="Save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg></button></span> </div> <h3 class="card-title"><a class="card-link" href="#accessible-technology-and-transportation-att-lab" data-id="accessible-technology-and-transportation-att-lab">Accessible, Technology, and Transportation (ATT) Lab</a></h3> <div class="card-meta"> <span class="m-lead" title="Mahtot Gebresselassie">Mahtot Gebresselassie</span> <span title="Faculty of Environmental &amp; Urban Change">Faculty of Environmental &amp; Urban Change</span> </div> <p class="card-desc">The Accessible, Technology and Transportation (ATT) Lab is the research group of Mahtot Gebresselassie, Assistant Professor in York’s Faculty of Environmental and Urban Change. Her research addresses transportation equity for people with…</p> <div class="card-tags"><span class="tag" title="accessible transportation">accessible transportation</span><span class="tag" title="ride-hailing (Uber and Lyft)">ride-hailing (Uber and Lyft)</span><span class="tag" title="disability">disability</span></div> </article></li><li><article class="card" style="--c:var(--f2)"> <div class="card-top"> <span class="fac-tag" title="Faculty of Health"><span class="dot" style="--c:var(--f2)"></span><span>Health</span><span class="sep">·</span><span>Project</span></span> <span class="card-actions"><span class="t-verif" title="Partially verified: Some details could not be confirmed from a primary source."><span class="status-icon status-partial" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg></span><span class="t-verif-text">Partial</span></span><button type="button" class="save-btn" data-save="actinsite-accommodation-to-include-students-with-disability-in-practic" aria-pressed="false" aria-label="Save: AcTinSite: Accommodation to Include Students with Disability in Practicum Sites" title="Save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg></button></span> </div> <h3 class="card-title"><a class="card-link" href="#actinsite-accommodation-to-include-students-with-disability-in-practic" data-id="actinsite-accommodation-to-include-students-with-disability-in-practic">AcTinSite: Accommodation to Include Students with Disability in Practicum Sites</a></h3> <div class="card-meta"> <span class="m-lead" title="Iris Epstein (Principal Investigator); Melanie Baljko (Knowledge Mobilization Investigator); Lindsay Stephens (U of T); Dadashi (George Brown College)">Iris Epstein; Melanie Baljko; Lindsay Stephens; Dadashi</span> <span title="School of Nursing">School of Nursing</span> </div> <p class="card-desc">AcTinSite is a York-led research project on access and accommodation for students with disabilities in health care education placements. The team ran an environmental scan, mapped organizations and interviewed placement participants, and…</p> <div class="card-tags"><span class="tag" title="disability">disability</span><span class="tag" title="accessibility">accessibility</span><span class="tag" title="clinical placements">clinical placements</span></div> </article></li><li><article class="card" style="--c:var(--f4)"> <div class="card-top"> <span class="fac-tag" title="Faculty of Liberal Arts &amp; Professional Studies"><span class="dot" style="--c:var(--f4)"></span><span>LA&amp;PS</span><span class="sep">·</span><span>Project</span></span> <span class="card-actions"><span class="t-verif" title="Verified: Checked against official York or lab sources."><span class="status-icon status-verified" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t-verif-text">Verified</span></span><button type="button" class="save-btn" data-save="adapting-canadian-work-and-workplaces-to-respond-to-climate-change-acw" aria-pressed="false" aria-label="Save: Adapting Canadian Work and Workplaces to Respond to Climate Change (ACW)" title="Save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg></button></span> </div> <h3 class="card-title"><a class="card-link" href="#adapting-canadian-work-and-workplaces-to-respond-to-climate-change-acw" data-id="adapting-canadian-work-and-workplaces-to-respond-to-climate-change-acw">Adapting Canadian Work and Workplaces to Respond to Climate Change (ACW)</a></h3> <div class="card-meta"> <span class="m-lead" title="Carla Lipsig-Mummé">Carla Lipsig-Mummé</span> <span title="Department of Social Science">Department of Social Science</span> </div> <p class="card-desc">Adapting Canadian Work and Workplaces to Respond to Climate Change (ACW) was a SSHRC-funded research program (2014-2021) led by Carla Lipsig-Mummé that examined how Canadian work and workplaces can adapt to climate change. Its YorkSpace…</p> <div class="card-tags"><span class="tag" title="climate change">climate change</span><span class="tag" title="work and employment">work and employment</span><span class="tag" title="labour unions">labour unions</span></div> </article></li><li><article class="card" style="--c:var(--f5)"> <div class="card-top"> <span class="fac-tag" title="School of the Arts, Media, Performance &amp; Design · Research Centres &amp; Institutes"><span class="dot" style="--c:var(--f5)"></span><span>AMPD</span><span class="fac-more">+1</span><span class="sep">·</span><span>Project</span></span> <span class="card-actions"><span class="t-verif" title="Verified: Checked against official York or lab sources."><span class="status-icon status-verified" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t-verif-text">Verified</span></span><button type="button" class="save-btn" data-save="adaptive-relational-interaction-systems-supporting-emotional-closeness" aria-pressed="false" aria-label="Save: Adaptive Relational Interaction Systems: Supporting Emotional Closeness in Dementia through Relational Communication Technology" title="Save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg></button></span> </div> <h3 class="card-title"><a class="card-link" href="#adaptive-relational-interaction-systems-supporting-emotional-closeness" data-id="adaptive-relational-interaction-systems-supporting-emotional-closeness" title="Adaptive Relational Interaction Systems: Supporting Emotional Closeness in Dementia through Relational Communication Technology">Adaptive Relational Interaction Systems: Supporting Emotional Closeness in Dementia through Relational Communication Technology</a></h3> <div class="card-meta"> <span class="m-lead" title="Shital Desai">Shital Desai</span> <span title="SaTS Lab">SaTS Lab</span> </div> <p class="card-desc">A Research @ York (RAY) project supervised by Dr. Shital Desai that examines how interactive technologies and play-based activities can build emotional closeness and improve relational communication between people living with dementia and…</p> <div class="card-tags"><span class="tag" title="dementia care">dementia care</span><span class="tag" title="care partners">care partners</span><span class="tag" title="relational communication">relational communication</span></div> </article></li><li><article class="card" style="--c:var(--f1)"> <div class="card-top"> <span class="fac-tag" title="Lassonde School of Engineering · Faculty of Liberal Arts &amp; Professional Studies"><span class="dot" style="--c:var(--f1)"></span><span>Lassonde</span><span class="fac-more">+1</span><span class="sep">·</span><span>Lab</span></span> <span class="card-actions"><span class="t-verif" title="Verified: Checked against official York or lab sources."><span class="status-icon status-verified" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t-verif-text">Verified</span></span><button type="button" class="save-btn" data-save="adaptive-software-research-lab" aria-pressed="false" aria-label="Save: Adaptive Software Research Lab" title="Save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg></button></span> </div> <h3 class="card-title"><a class="card-link" href="#adaptive-software-research-lab" data-id="adaptive-software-research-lab">Adaptive Software Research Lab</a></h3> <div class="card-meta"> <span class="m-lead" title="Marin Litoiu">Marin Litoiu</span> <span title="Department of Electrical Engineering &amp; Computer Science">Department of Electrical Engineering &amp; Computer Science</span> </div> <span class="open-badge" title="The lab says they are taking graduate students. Checked Dec 2026; confirm before applying.">Taking students<span class="open-date"> · checked Dec 2026</span></span> <p class="card-desc">The Adaptive Software Research Lab, led by Marin Litoiu, develops methods and tools to make large software systems more versatile, resilient, energy-efficient, self-healing and self-optimizing. Its research covers adaptive and autonomic…</p> <div class="card-tags"><span class="tag" title="adaptive software">adaptive software</span><span class="tag" title="autonomic computing">autonomic computing</span><span class="tag" title="self-healing systems">self-healing systems</span></div> </article></li><li><article class="card" style="--c:var(--f1)"> <div class="card-top"> <span class="fac-tag" title="Lassonde School of Engineering"><span class="dot" style="--c:var(--f1)"></span><span>Lassonde</span><span class="sep">·</span><span>Facility / Hub</span></span> <span class="card-actions"><span class="t-verif" title="Verified: Checked against official York or lab sources."><span class="status-icon status-verified" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t-verif-text">Verified</span></span><button type="button" class="save-btn" data-save="additive-manufacturing-for-next-generation-space-systems-and-robotics" aria-pressed="false" aria-label="Save: Additive Manufacturing for Next Generation Space Systems and Robotics" title="Save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg></button></span> </div> <h3 class="card-title"><a class="card-link" href="#additive-manufacturing-for-next-generation-space-systems-and-robotics" data-id="additive-manufacturing-for-next-generation-space-systems-and-robotics">Additive Manufacturing for Next Generation Space Systems and Robotics</a></h3> <div class="card-meta"> <span class="m-lead" title="Ryan Orszulik">Ryan Orszulik</span> <span title="Department of Earth &amp; Space Science &amp; Engineering">Department of Earth &amp; Space Science &amp; Engineering</span> </div> <p class="card-desc">This Lassonde research infrastructure project, led by Associate Professor Ryan Orszulik, received $144,632 from the Ontario Research Fund – Research Infrastructure in 2026. It will build advanced manufacturing infrastructure to support…</p> <div class="card-tags"><span class="tag" title="additive manufacturing">additive manufacturing</span><span class="tag" title="advanced manufacturing">advanced manufacturing</span><span class="tag" title="space systems">space systems</span></div> </article></li><!-- /build:cards -->
+      </ul>
+
+      <!-- List view -->
+      <div class="table-wrap" id="tableWrap" hidden>
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col" class="col-name"><button type="button" data-sort="name">Name<span class="sort-ind" aria-hidden="true"></span></button></th>
+              <th scope="col" class="col-lead"><button type="button" data-sort="lead">Lead<span class="sort-ind" aria-hidden="true"></span></button></th>
+              <th scope="col" class="col-fac"><button type="button" data-sort="faculty">Faculty / department<span class="sort-ind" aria-hidden="true"></span></button></th>
+              <th scope="col" class="col-type"><button type="button" data-sort="type">Type<span class="sort-ind" aria-hidden="true"></span></button></th>
+              <th scope="col" class="col-status"><span>Verification</span></th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Graph view -->
+      <div class="graph" id="graphView" hidden>
+        <canvas class="graph-canvas" aria-label="Network graph of the current results. Use the List view for an accessible table." role="img"></canvas>
+        <div class="g-empty" id="graphEmpty" hidden>
+          <p id="graphEmptyText"></p>
+          <button type="button" class="btn btn-secondary" id="graphEmptyStructure">Show faculty structure</button>
+        </div>
+        <div class="g-top">
+          <div class="g-left">
+          <div class="g-modes" role="group" aria-label="Graph type">
+            <button type="button" data-gmode="network" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="6" r="1.8"/><circle cx="19.5" cy="6" r="1.8"/><circle cx="4.5" cy="18" r="1.8"/><circle cx="19.5" cy="18" r="1.8"/><path d="m6 7 4 3M18 7l-4 3M6 17l4-3M18 17l-4-3"/></svg>
+              Network
+            </button>
+            <button type="button" data-gmode="structure" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="12" r="6" stroke-dasharray="2 2.5"/><circle cx="12" cy="12" r="10" stroke-dasharray="2 3"/></svg>
+              Faculty structure
+            </button>
+          </div>
+          <!-- What the Network links entries through: topics, people, or both (at least one stays on). -->
+          <div class="g-layers" id="graphLayers" role="group" aria-label="Connect entries through">
+            <button type="button" class="g-toggle" id="graphTopics" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg>
+              <span>Topics</span>
+            </button>
+            <button type="button" class="g-toggle" id="graphPeople" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>
+              <span>People</span>
+            </button>
+          </div>
+          <button type="button" class="g-toggle" id="graphShared" aria-pressed="false" hidden title="Hide people who lead only one entry in view">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="12" r="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.5"/><path d="M8.5 12h1M14.5 12h1"/></svg>
+            <span>Only people on 2+ entries</span>
+          </button>
+          </div>
+          <div class="g-tools">
+            <button type="button" class="icon-btn" data-gzoom="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button type="button" class="icon-btn" data-gzoom="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="icon-btn" data-gzoom="fit" aria-label="Fit to screen" title="Fit to screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            <button type="button" class="icon-btn" data-gzoom="full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+          </div>
+        </div>
+        <div class="g-bottom" id="graphBottom">
+          <!-- On small screens the legend folds away behind this button, to leave room for the graph. -->
+          <button type="button" class="g-toggle g-legend-toggle" id="graphLegendToggle" aria-expanded="false" aria-controls="graphLegend">
+            <span class="lg-swatch" aria-hidden="true"></span><span>Colours</span>
+          </button>
+          <div class="g-legend" id="graphLegend" role="group" aria-label="Faculty colours"></div>
+          <p class="g-hint" id="graphHint"></p>
+          <p class="g-touch-hint" id="graphTouchHint">Tap a dot for details&nbsp;· pinch to zoom</p>
+        </div>
+        <div class="g-tip" id="graphTip" hidden></div>
+        <div class="g-loading" id="graphLoading" role="status" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <p>Loading graph…</p>
+        </div>
+        <div class="g-fallback" id="graphFallback" hidden>
+          <div>
+            <p>The graph couldn’t load. Check your connection, then reload the page. The Cards and List views still work.</p>
+            <button type="button" class="btn btn-secondary" id="graphFallbackList">Show List view</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="empty" id="empty" hidden>
+        <h3 id="emptyTitle">No matches</h3>
+        <p id="emptyText">Try fewer words, check the spelling, or remove a filter.</p>
+        <div class="empty-suggest" id="emptySuggest" hidden></div>
+        <div class="empty-actions">
+          <button type="button" class="btn btn-primary" id="emptyKeepQuery" hidden>Search all entries</button>
+          <button type="button" class="btn btn-secondary" id="emptyReset">Clear search and filters</button>
+        </div>
+        <p class="empty-missing" id="emptyMissing" hidden>Know a lab that should be here? <button type="button" class="link-btn" data-feedback="missing">Suggest a missing lab</button></p>
+      </div>
+
+      <div class="load-more" id="loadMoreWrap" hidden>
+        <button type="button" class="btn btn-secondary" id="loadMore">Show more</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>An independent project, not affiliated with or endorsed by York University. Compiled from public York University pages. Always confirm details on the lab’s own site.</p>
+      <p class="footer-links"><button type="button" class="link-btn" data-open-about aria-haspopup="dialog">About and privacy</button><button type="button" class="link-btn" data-feedback="missing">Suggest a missing lab</button><button type="button" class="link-btn" data-feedback="feedback">Send feedback</button></p>
+    </div>
+  </footer>
+
+  <!-- Detail drawer -->
+  <div class="drawer-scrim" id="drawerScrim" hidden></div>
+  <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="drawer-bar">
+      <div class="drawer-nav">
+        <button type="button" class="icon-btn" id="prevItem" aria-label="Previous result" title="Previous (←)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="nextItem" aria-label="Next result" title="Next (→)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <span class="drawer-pos" id="drawerPos"></span>
+        <span class="drawer-keys" aria-hidden="true"><kbd class="k">←</kbd><kbd class="k">→</kbd> browse · <kbd class="k">S</kbd> save</span>
+      </div>
+      <div class="drawer-nav">
+        <button type="button" class="icon-btn save-btn" id="saveItem" data-save="" aria-pressed="false" aria-label="Save entry" title="Save (S)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="copyLink" aria-label="Copy link to this entry" title="Copy link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="closeDrawer" aria-label="Close" title="Close (Esc)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </div>
+
+  <!-- About dialog -->
+  <dialog class="modal" id="about" aria-labelledby="aboutTitle">
+    <div class="modal-head">
+      <h2 id="aboutTitle">Help and about</h2>
+      <button type="button" class="icon-btn" data-close-about aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="aboutBody"></div>
+  </dialog>
+
+  <!-- Feedback dialog: posts to /api/feedback (worker/feedback.js), which opens a private GitHub issue. -->
+  <dialog class="modal fb" id="feedback" aria-labelledby="feedbackTitle">
+    <div class="modal-head">
+      <h2 id="feedbackTitle">Send feedback</h2>
+      <button type="button" class="icon-btn" data-close-feedback aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <form class="modal-body fb-form" id="feedbackForm" novalidate>
+      <p>This is an independent project, so messages go to the person who runs this site, not to York University or the labs.</p>
+      <div class="fb-entry" id="fbEntry" hidden><span class="fb-k">Entry</span><b id="fbEntryName"></b></div>
+      <div class="fb-field">
+        <label for="fbType">What’s it about?</label>
+        <span class="select"><select id="fbType" name="type">
+          <option value="correction">A correction to an entry</option>
+          <option value="missing">A missing lab, group or project</option>
+          <option value="feedback">General feedback about the site</option>
+        </select></span>
+      </div>
+      <div class="fb-field">
+        <label for="fbMessage">Message</label>
+        <textarea id="fbMessage" name="message" rows="6" maxlength="4000" aria-describedby="fbHint fbError" required></textarea>
+        <span class="fb-hint" id="fbHint"></span>
+      </div>
+      <div class="fb-field" id="fbSourceField">
+        <label for="fbSource">Source link <span class="fb-opt">optional</span></label>
+        <input type="url" id="fbSource" name="source" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://" aria-describedby="fbSourceHint fbError">
+        <span class="fb-hint" id="fbSourceHint"></span>
+      </div>
+      <!-- Honeypot: hidden from people, filled in by some bots. -->
+      <div class="fb-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="fb-check" id="fbCheck"></div>
+      <p class="fb-error" id="fbError" role="alert" hidden></p>
+      <div class="fb-actions">
+        <p class="fb-privacy">Sent anonymously. Stored privately and only used to improve the directory.</p>
+        <button type="submit" class="btn btn-primary" id="fbSend">Send</button>
+      </div>
+    </form>
+    <div class="modal-body fb-done" id="fbDone" hidden>
+      <p id="fbDoneText" tabindex="-1"><b>Thanks, it was sent.</b> Fixes show up on the site after the next update.</p>
+      <div class="fb-actions"><button type="button" class="btn btn-secondary" data-close-feedback>Close</button></div>
+    </div>
+  </dialog>
+
+  <button type="button" class="to-top" id="toTop" aria-label="Back to top" title="Back to top" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <div class="toast" id="toast" hidden></div>
+  <p class="sr-only" id="toastLive" role="status"></p>
+
+  <!-- labs-detail.js and the graph's scripts are loaded by main.js when needed. -->
+  <script src="assets/data/labs.js?v=8af1ba6541" defer></script>
+  <script type="module" src="assets/js/main.js?v=a873734e91"></script>
+  <!-- Cloudflare Web Analytics: cookieless visit counts -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e16af66b2166459f8da4691d973067eb"}'></script>
+</body>
+</html>
